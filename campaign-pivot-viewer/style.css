@@ -1,7 +1,7 @@
 :root {
-  --pv-col1-w: 100px;
-  --pv-col2-w: 112px;
-  --pv-row-h: 38px;
+  --pv-col1-w: 240px;
+  --pv-h1: 40px;
+  --pv-h2: 40px;
 }
 
 * {
@@ -135,7 +135,6 @@ body {
 
 .pv-control select,
 .pv-control input[type="text"],
-.pv-control input[type="number"],
 .pv-control input[type="date"] {
   min-width: 150px;
 }
@@ -155,6 +154,13 @@ body {
 }
 
 .pv-control-checkbox {
+  min-width: unset;
+}
+
+.pv-control-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
   min-width: unset;
 }
 
@@ -208,13 +214,12 @@ body {
 /* ---------- Table ---------- */
 
 .pv-table-wrap {
-  padding: 0;
-  overflow: hidden;
+  border: 2px solid var(--border);
 }
 
 .pv-table-scroll {
   overflow: auto;
-  max-height: 70vh;
+  max-height: 75vh;
 }
 
 .pv-table {
@@ -226,93 +231,96 @@ body {
 
 .pv-table th,
 .pv-table td {
-  height: var(--pv-row-h);
-  padding: 0 12px;
+  padding: 7px 12px;
   border-right: 1px solid var(--inactive);
   border-bottom: 1px solid var(--inactive);
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  vertical-align: middle;
   background: var(--card-bg);
   font-size: 0.82rem;
-}
-
-.pv-corner,
-.pv-colhead,
-.pv-colhead-total,
-.pv-rowhead,
-.pv-rowhead-total,
-.pv-rowtotal {
   text-align: left;
 }
 
-/* column 1 (row label) — sticky left */
-.pv-corner,
-.pv-rowhead,
-.pv-rowhead-total {
-  position: sticky;
-  left: 0;
-  z-index: 3;
-  width: var(--pv-col1-w);
-  min-width: var(--pv-col1-w);
-  font-weight: 600;
+.pv-table .pv-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
-/* column 2 (grand-total column) — sticky left, offset by column 1's width */
-.pv-colhead-total,
-.pv-rowtotal,
-.pv-grand {
-  position: sticky;
-  left: var(--pv-col1-w);
-  z-index: 3;
-  min-width: var(--pv-col2-w);
-  background: var(--hover-bg);
-  font-weight: 700;
-}
-
-/* row 1 (column headers) — sticky top */
-.pv-corner,
-.pv-colhead,
-.pv-colhead-total {
+/* column header row — sticky top */
+.pv-table thead th {
   position: sticky;
   top: 0;
   z-index: 4;
+  height: var(--pv-h1);
   border-bottom: 2px solid var(--border);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
-/* row 2 (total row) — sticky top, offset by row height */
-.pv-rowhead-total,
-.pv-totalcell,
-.pv-grand {
+/* first (label) column — sticky left, all rows */
+.pv-table td:first-child,
+.pv-table th:first-child {
   position: sticky;
-  top: var(--pv-row-h);
-  z-index: 4;
-  background: var(--hover-bg);
+  left: 0;
+  z-index: 2;
+  width: var(--pv-col1-w);
+  min-width: var(--pv-col1-w);
+  max-width: var(--pv-col1-w);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pv-table thead th:first-child {
+  z-index: 5;
+}
+
+/* grand total row — sticky just below the header */
+.pv-table tr.pv-grandtotal td {
+  position: sticky;
+  top: var(--pv-h1);
+  z-index: 3;
+  height: var(--pv-h2);
+  background: var(--inactive);
   font-weight: 800;
   border-bottom: 2px solid var(--border);
 }
 
-/* cells sticky on both axes need the highest stacking */
-.pv-corner,
-.pv-colhead-total,
-.pv-rowhead-total,
-.pv-grand {
-  z-index: 6;
-  background: var(--card-bg);
+.pv-table tr.pv-grandtotal td:first-child {
+  z-index: 5;
 }
 
-.pv-rowhead-total,
-.pv-grand {
+/* per-group total row — sticky just below the grand total, stacks as you scroll */
+.pv-table tr.pv-grouptotal td {
+  position: sticky;
+  top: calc(var(--pv-h1) + var(--pv-h2));
+  z-index: 2;
   background: var(--hover-bg);
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.pv-null {
-  text-align: center;
-  opacity: 0.4;
+.pv-table tr.pv-grouptotal td:first-child {
+  z-index: 4;
 }
 
-.pv-table tbody tr:hover td:not([class]) {
+.pv-table tr.pv-grouptotal:hover td {
+  background: var(--btn-hover-bg);
+  color: var(--btn-hover-text);
+}
+
+.pv-toggle {
+  display: inline-block;
+  width: 1.1em;
+  margin-right: 4px;
+  opacity: 0.7;
+}
+
+/* detail rows — plain, scroll under the sticky rows above */
+.pv-table tr.pv-detail td {
+  font-size: 0.8rem;
+}
+
+.pv-table tr.pv-detail:hover td:not(:first-child) {
   outline: 1px solid var(--border);
   outline-offset: -1px;
 }

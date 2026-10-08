@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<health-permissions>
+    <uses-permission android:name="android.permission.health.READ_STEPS"/>
+    <uses-permission android:name="android.permission.health.READ_WEIGHT"/>
+    <uses-permission android:name="android.permission.health.WRITE_WEIGHT"/>
+</health-permissions>

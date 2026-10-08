@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Cost Sheet 取り込みマニュアル</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm; }
+  body {
+    font-family: "Yu Gothic", "Meiryo", "Hiragino Sans", sans-serif;
+    color: #1a1a1a;
+    line-height: 1.7;
+    font-size: 13px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 20px;
+    border-bottom: 3px solid #2c5aa0;
+    padding-bottom: 8px;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 15px;
+    background: #2c5aa0;
+    color: #fff;
+    padding: 5px 10px;
+    margin-top: 28px;
+    border-radius: 3px;
+  }
+  h3 { font-size: 13.5px; margin-bottom: 4px; }
+  p { margin: 6px 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 8px 0 14px;
+    font-size: 12px;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 5px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #eef2f8; }
+  code {
+    background: #f2f2f2;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+  }
+  pre {
+    background: #1e1e1e;
+    color: #dcdcdc;
+    padding: 10px 12px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+  blockquote {
+    border-left: 4px solid #e0a800;
+    background: #fff8e1;
+    margin: 10px 0;
+    padding: 6px 12px;
+    font-size: 12.5px;
+  }
+  hr { border: none; border-top: 1px solid #ddd; margin: 22px 0; }
+  ul { margin: 6px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+</style>
+</head>
+<body>
+
+<h1>Cost Sheet 取り込みマニュアル（媒体・代理店様向け）</h1>
+<p>弊社より発行された共有リンク情報を使って、Cost Sheet データをアップロードする手順です。JWT等のログインは不要です。</p>
+
+<hr>
+
+<h2>1. 事前にお渡しする情報</h2>
+<p>弊社担当者より、以下を安全な方法（URLとパスワードは別経路）で共有します。</p>
+<table>
+<tr><th>項目</th><th>説明</th></tr>
+<tr><td>ベース URL</td><td>接続先ホスト（例: <code>https://&lt;環境ホスト&gt;</code>）</td></tr>
+<tr><td>token</td><td>共有リンクのURLに含まれる識別子（<code>/cost-sheet/share/&lt;token&gt;</code>）</td></tr>
+<tr><td>パスワード</td><td>リクエストヘッダ <code>X-Share-Password</code> に設定する値（<strong>一度だけ表示</strong>されるため保管必須）</td></tr>
+<tr><td>有効期限</td><td>期限切れ後は再発行が必要です</td></tr>
+<tr><td>agent 固定値</td><td>共有リンク作成時に指定された値。送信データの <code>agent</code> はこれと<strong>完全一致</strong>が必須</td></tr>
+</table>
+
+<h2>2. API 概要</h2>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>Method</td><td><code>POST</code></td></tr>
+<tr><td>Path</td><td><code>/marketing/api/v1/cost-sheet/shared/{token}/upload</code></td></tr>
+<tr><td>認証</td><td>JWT不要。ヘッダ <code>X-Share-Password</code> 必須</td></tr>
+<tr><td>Content-Type</td><td><code>application/json</code></td></tr>
+<tr><td>Body</td><td><strong>JSON 配列</strong>（CSVファイル添付やmultipartではありません）</td></tr>
+<tr><td>上限</td><td>1リクエストあたり最大 <strong>500行</strong></td></tr>
+</table>
+
+<h2>3. リクエスト例</h2>
+<h3>ヘッダ</h3>
+<pre><code>Content-Type: application/json
+X-Share-Password: &lt;共有パスワード&gt;</code></pre>
+
+<h3>Body（配列）</h3>
+<pre><code>[
+  {
+    "date": "2026-07-01",
+    "agent": "google",
+    "appid": "g123",
+    "campaign": "g123_Summer_A",
+    "adgroup": "AG_kw_10",
+    "origin_cost": 260000,
+    "currency": "JPY",
+    "country": "JP"
+  }
+]</code></pre>
+
+<h3>フィールド説明</h3>
+<table>
+<tr><th>フィールド</th><th>必須</th><th>説明</th></tr>
+<tr><td><code>date</code></td><td>○</td><td><code>YYYY-MM-DD</code></td></tr>
+<tr><td><code>agent</code></td><td>○</td><td>弊社指定の値と<strong>完全一致</strong>必須</td></tr>
+<tr><td><code>appid</code></td><td>○</td><td>アプリID</td></tr>
+<tr><td><code>campaign</code></td><td>○</td><td>キャンペーン名</td></tr>
+<tr><td><code>adgroup</code></td><td></td><td>デフォルト <code>""</code></td></tr>
+<tr><td><code>origin_cost</code></td><td></td><td>原価。デフォルト <code>0</code></td></tr>
+<tr><td><code>currency</code></td><td></td><td>デフォルト <code>JPY</code></td></tr>
+<tr><td><code>country</code></td><td></td><td>デフォルト <code>""</code></td></tr>
+<tr><td><code>cv</code> / <code>clicks</code> / <code>impressions</code></td><td></td><td>デフォルト <code>0</code></td></tr>
+<tr><td><code>game_region</code></td><td></td><td>デフォルト <code>GLOBAL</code></td></tr>
+<tr><td><code>is_excluded</code></td><td></td><td>デフォルト <code>false</code></td></tr>
+</table>
+<blockquote><strong>重要:</strong> <code>agent</code> が指定値と異なる行があるとエラーになります。</blockquote>
+
+<h2>4. 実行手順（curl 例）</h2>
+<pre><code>curl -X POST "https://&lt;ホスト&gt;/marketing/api/v1/cost-sheet/shared/&lt;TOKEN&gt;/upload" \
+  -H "Content-Type: application/json" \
+  -H "X-Share-Password: &lt;PASSWORD&gt;" \
+  -d '[
+    {
+      "date": "2026-07-01",
+      "agent": "google",
+      "appid": "g123",
+      "campaign": "g123_Summer_A",
+      "adgroup": "AG_kw_10",
+      "origin_cost": 260000,
+      "currency": "JPY",
+      "country": "JP"
+    }
+  ]'</code></pre>
+<p>Python等、他言語で実装される場合も上記のURL・ヘッダ・Bodyの形式に沿って送信してください。</p>
+
+<h2>5. 結果の見方</h2>
+<table>
+<tr><th>HTTP</th><th>意味</th></tr>
+<tr><td><code>200</code></td><td>成功（upsert結果がJSONで返る）</td></tr>
+<tr><td><code>401</code></td><td>パスワード不正・認証失敗</td></tr>
+<tr><td><code>404</code></td><td>token無効・期限切れ・取り消し済み</td></tr>
+<tr><td><code>400</code></td><td>行数超過、agent不一致など</td></tr>
+<tr><td><code>422</code></td><td>行データのバリデーション失敗（詳細は <code>errors</code>）</td></tr>
+</table>
+
+<h2>6. 注意事項</h2>
+<ul>
+<li>CSVファイルの直接アップロードではなく、<strong>JSON配列</strong>で送信してください</li>
+<li>同一キーのデータは upsert（更新）されます</li>
+<li>パスワードを他者に転送する場合は、URLとは別の経路で共有してください</li>
+<li>リンク期限切れ後は弊社担当者へ再発行をご依頼ください</li>
+<li>ブラウザから同じ共有リンクで画面操作も可能です（APIは自動化用）</li>
+</ul>
+
+<h2>7. 補足API（任意）</h2>
+<p>送信前の疎通確認や、送信済みデータの確認に利用できます。</p>
+<h3>接続確認 / マスタ確認</h3>
+<pre><code>GET /marketing/api/v1/cost-sheet/shared/{token}/meta
+Header: X-Share-Password: &lt;PASSWORD&gt;</code></pre>
+<h3>送信済みデータの一覧参照（弊社側で read 権限を付与している場合のみ）</h3>
+<pre><code>GET /marketing/api/v1/cost-sheet/shared/{token}?page=1&amp;page_size=100
+Header: X-Share-Password: &lt;PASSWORD&gt;</code></pre>
+
+</body>
+</html>

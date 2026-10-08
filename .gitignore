@@ -11,3 +11,4 @@ build/
 .agent/
 _agents/
 _agent/
+node_modules

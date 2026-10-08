@@ -1,0 +1,312 @@
+{
+  "type": "bubble",
+  "size": "giga",
+  "header": {
+    "type": "box",
+    "layout": "vertical",
+    "contents": [
+      {
+        "type": "text",
+        "text": "〇〇からのお知らせ",
+        "flex": 1,
+        "align": "end",
+        "color": "#000000A6",
+        "size": "xs"
+      },
+      {
+        "type": "image",
+        "size": "xxs",
+        "url": "YOUR_LOGO_IMAGE_URL",
+        "position": "absolute",
+        "offsetTop": "0px",
+        "offsetStart": "12px",
+        "offsetBottom": "0px",
+        "animated": false,
+        "gravity": "center",
+        "aspectMode": "cover"
+      }
+    ],
+    "paddingEnd": "10px",
+    "paddingStart": "10px",
+    "paddingTop": "14px",
+    "paddingBottom": "14px",
+    "justifyContent": "center"
+  },
+  "hero": {
+    "type": "box",
+    "layout": "vertical",
+    "contents": [
+      {
+        "type": "image",
+        "url": "YOUR_HERO_IMAGE_URL",
+        "size": "full",
+        "aspectRatio": "4:3",
+        "margin": "0px",
+        "align": "end",
+        "gravity": "center",
+        "aspectMode": "cover"
+      },
+      {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "メインタイトル",
+            "color": "#ffffff",
+            "size": "xxl",
+            "weight": "bold"
+          },
+          {
+            "type": "text",
+            "text": "サブタイトル・キャッチコピーをここに入力",
+            "color": "#ffffff",
+            "size": "md"
+          }
+        ],
+        "position": "absolute",
+        "offsetBottom": "0px",
+        "offsetStart": "0px",
+        "paddingAll": "10px",
+        "spacing": "xs",
+        "width": "100%",
+        "paddingBottom": "14px",
+        "background": {
+          "type": "linearGradient",
+          "angle": "0deg",
+          "startColor": "#000000BF",
+          "endColor": "#00000000"
+        }
+      }
+    ],
+    "action": {
+      "type": "uri",
+      "label": "hero",
+      "uri": "https://example.com"
+    }
+  },
+  "body": {
+    "type": "box",
+    "layout": "horizontal",
+    "contents": [
+      {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "image",
+                "size": "full",
+                "url": "YOUR_THUMBNAIL_IMAGE_1_URL",
+                "aspectMode": "cover"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "サムネイル画像1のキャプション",
+                    "color": "#ffffff",
+                    "size": "sm"
+                  }
+                ],
+                "position": "absolute",
+                "offsetBottom": "0px",
+                "offsetStart": "0px",
+                "paddingAll": "10px",
+                "width": "100%",
+                "background": {
+                  "type": "linearGradient",
+                  "angle": "0deg",
+                  "startColor": "#000000BF",
+                  "endColor": "#00000000"
+                }
+              }
+            ],
+            "action": {
+              "type": "uri",
+              "label": "action",
+              "uri": "https://example.com"
+            }
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "image",
+                "align": "center",
+                "gravity": "center",
+                "aspectRatio": "1:1",
+                "size": "full",
+                "url": "YOUR_THUMBNAIL_IMAGE_2_URL",
+                "aspectMode": "cover",
+                "animated": false
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "サムネイル画像2のキャプション",
+                    "color": "#ffffff",
+                    "size": "sm"
+                  }
+                ],
+                "position": "absolute",
+                "offsetBottom": "0px",
+                "offsetStart": "0px",
+                "paddingAll": "10px",
+                "width": "100%",
+                "background": {
+                  "type": "linearGradient",
+                  "angle": "0deg",
+                  "startColor": "#000000BF",
+                  "endColor": "#00000000"
+                }
+              }
+            ],
+            "action": {
+              "type": "uri",
+              "label": "action",
+              "uri": "https://example.com"
+            }
+          }
+        ],
+        "flex": 1
+      },
+      {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "text",
+                "text": "リンクテキスト1",
+                "color": "#000000",
+                "size": "sm"
+              }
+            ],
+            "paddingStart": "6px",
+            "paddingEnd": "6px",
+            "flex": 1,
+            "justifyContent": "center",
+            "action": {
+              "type": "uri",
+              "label": "action",
+              "uri": "https://example.com"
+            }
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "text",
+                "text": "リンクテキスト2",
+                "color": "#000000",
+                "size": "sm"
+              }
+            ],
+            "paddingStart": "6px",
+            "paddingEnd": "6px",
+            "flex": 1,
+            "justifyContent": "center",
+            "action": {
+              "type": "uri",
+              "label": "action",
+              "uri": "https://example.com"
+            }
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "text",
+                "text": "リンクテキスト3",
+                "color": "#000000",
+                "size": "sm"
+              }
+            ],
+            "paddingStart": "6px",
+            "paddingEnd": "6px",
+            "flex": 1,
+            "justifyContent": "center",
+            "action": {
+              "type": "uri",
+              "label": "action",
+              "uri": "https://example.com"
+            }
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "text",
+                "text": "リンクテキスト4",
+                "color": "#000000",
+                "size": "sm"
+              }
+            ],
+            "paddingStart": "6px",
+            "paddingEnd": "6px",
+            "flex": 1,
+            "justifyContent": "center",
+            "action": {
+              "type": "uri",
+              "label": "action",
+              "uri": "https://example.com"
+            }
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "text",
+                "text": "リンクテキスト5",
+                "color": "#000000",
+                "size": "sm"
+              }
+            ],
+            "paddingStart": "6px",
+            "paddingEnd": "6px",
+            "flex": 1,
+            "justifyContent": "center",
+            "action": {
+              "type": "uri",
+              "label": "action",
+              "uri": "https://example.com"
+            }
+          }
+        ],
+        "flex": 2,
+        "justifyContent": "space-evenly",
+        "cornerRadius": "none"
+      }
+    ],
+    "paddingAll": "0px"
+  }
+}

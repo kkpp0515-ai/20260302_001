@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: 'Microsoft YaHei', 'Arial', sans-serif; font-size: 11pt; color: #222; margin: 40px 60px; }
+  h1 { font-size: 16pt; color: #1F3864; border-bottom: 2px solid #1F3864; padding-bottom: 4px; margin-top: 28px; margin-bottom: 8px; }
+  h2 { font-size: 13pt; color: #2E75B6; border-bottom: 1px solid #2E75B6; padding-bottom: 2px; margin-top: 20px; margin-bottom: 6px; }
+  h3 { font-size: 11pt; color: #1F3864; font-weight: bold; margin-top: 14px; margin-bottom: 4px; }
+  p  { margin: 5px 0 8px 0; line-height: 1.6; }
+  ul { margin: 4px 0 8px 0; padding-left: 20px; line-height: 1.7; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px 0; font-size: 10.5pt; }
+  th { background-color: #1F3864; color: #fff; padding: 7px 10px; text-align: center; font-weight: bold; border: 1px solid #aaa; }
+  td { padding: 6px 10px; border: 1px solid #ccc; vertical-align: middle; }
+  .label  { background-color: #f2f2f2; font-weight: bold; }
+  .green  { background-color: #E2EFDA; }
+  .orange { background-color: #FCE4D6; }
+  .blue   { background-color: #D6E4F0; }
+  .center { text-align: center; }
+  .right  { text-align: right; }
+  .note {
+    background-color: #D6E4F0;
+    border-left: 5px solid #2E75B6;
+    padding: 10px 14px;
+    margin: 10px 0;
+    line-height: 1.7;
+    font-size: 10.5pt;
+    color: #1F3864;
+  }
+  .conclusion {
+    background-color: #E2EFDA;
+    border-left: 5px solid #375623;
+    padding: 10px 14px;
+    margin: 10px 0;
+    line-height: 1.7;
+    font-size: 10.5pt;
+    color: #1a3a10;
+  }
+  .title-block { text-align: center; margin-bottom: 30px; }
+  .win  { color: #375623; font-weight: bold; }
+  .lose { color: #C00000; font-weight: bold; }
+  .red  { color: #C00000; }
+  .strong { font-weight: bold; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 24px 0; }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <div style="font-size:20pt; color:#1F3864; font-weight:bold; margin-bottom:6px;">
+    EB / IB 广告系列效果分析报告
+  </div>
+  <p style="color:#595959; font-size:10.5pt;">蜡笔小新 &nbsp;|&nbsp; YouTube New Discovery &nbsp;|&nbsp; 2026年4月（暂定版）</p>
+  <p style="color:#595959; font-size:10.5pt;">制作日期：2026年4月28日</p>
+</div>
+
+<hr>
+
+<!-- 1. 分析概要 -->
+<h1>1. 分析概要</h1>
+<p>本报告对YouTube New Discovery中的<strong>外部浏览器（EB：External Browser）</strong>与<strong>应用内浏览器（IB：In-App Browser）</strong>两个广告系列的效果进行比较分析。</p>
+
+<table>
+  <tr><th style="width:22%">项目</th><th>内容</th></tr>
+  <tr><td class="label">分析周期</td><td>2026年4月1日～4月28日</td></tr>
+  <tr><td class="label">比较对象</td><td>ja_NewDiscoveryEBand（EB）　vs　ja_NewDiscoveryIBand（IB）</td></tr>
+  <tr><td class="label">投放版位</td><td>YouTube New Discovery</td></tr>
+  <tr><td class="label">比较指标</td><td>d1 / d3 / d7 留存率、CPA、CreateroleCV</td></tr>
+  <tr><td class="label">EB与IB的区别</td><td>EB：跳转至外部浏览器　　IB：在应用内浏览器中打开（其他条件一致）</td></tr>
+</table>
+
+<!-- 2. 广告系列基本表现 -->
+<h1>2. 广告系列基本表现（4月合计）</h1>
+
+<table>
+  <tr>
+    <th style="width:22%">指标</th>
+    <th>EBand（外部浏览器）</th>
+    <th>IBand（应用内浏览器）</th>
+    <th>差异</th>
+  </tr>
+  <tr>
+    <td class="label">消耗预算</td>
+    <td class="center">6,646</td>
+    <td class="center">8,892</td>
+    <td class="center">EB △2,246</td>
+  </tr>
+  <tr>
+    <td class="label">FirstpayCV</td>
+    <td class="center">14件</td>
+    <td class="center">31件</td>
+    <td class="center orange"><span class="red">EB △17件</span></td>
+  </tr>
+  <tr>
+    <td class="label">FirstpayCPA</td>
+    <td class="center orange"><span class="red">475</span></td>
+    <td class="center">287</td>
+    <td class="center orange"><span class="red">EB +188（成本偏高）</span></td>
+  </tr>
+  <tr>
+    <td class="label">CreateroleCV</td>
+    <td class="center">3,751件</td>
+    <td class="center">3,770件</td>
+    <td class="center">数量相近</td>
+  </tr>
+  <tr>
+    <td class="label">CreateroleCPA</td>
+    <td class="center green"><strong>1.77 ✅</strong></td>
+    <td class="center">2.36</td>
+    <td class="center green"><strong>EB △0.59（成本更低）✅</strong></td>
+  </tr>
+</table>
+
+<div class="note">
+  ⚠️ 表面上IB在FirstpayCPA方面看似占优，但如后文所述，主要原因是素材投放偏差，并非准确的比较结果。
+</div>
+
+<!-- 3. 素材投放偏差 -->
+<h1>3. 重要发现：素材投放偏差导致比较结果失真</h1>
+
+<h2>3-1. 发生了什么</h2>
+<p>EB与IB均以相同条件投放了视频与静态图素材，但<strong>YouTube算法对各广告系列优先投放了不同的素材类型</strong>。</p>
+
+<table>
+  <tr>
+    <th style="width:20%">广告系列</th>
+    <th>优先投放的素材</th>
+    <th>对CV数量的影响</th>
+  </tr>
+  <tr class="blue">
+    <td class="strong">IBand（应用内）</td>
+    <td>以视频素材为主</td>
+    <td>CV量多（102～368件/日）</td>
+  </tr>
+  <tr class="orange">
+    <td class="strong">EBand（外部）</td>
+    <td>以静态图素材为主</td>
+    <td>CV量少（45～219件/日）</td>
+  </tr>
+</table>
+
+<p>此偏差在<strong>4/8～4/13期间最为明显</strong>，IB获得了大量CV，而EB则以静态图为主维持少量投放。</p>
+
+<h2>3-2. 4/20：新增素材启用带来的转折点</h2>
+<p>4/20启用新素材后，YouTube算法逐渐开始向两个广告系列均衡投放，<strong>4/22前后条件趋于一致</strong>。</p>
+
+<table>
+  <tr>
+    <th style="width:18%">周期</th>
+    <th>状况</th>
+    <th style="width:18%">EB CV/日</th>
+    <th style="width:18%">IB CV/日</th>
+  </tr>
+  <tr class="orange">
+    <td class="strong">4/3～4/14</td>
+    <td>投放偏差阶段（IB→视频，EB→静态图）</td>
+    <td class="center">45～219</td>
+    <td class="center">102～368</td>
+  </tr>
+  <tr>
+    <td>4/15～4/18</td>
+    <td>EB短暂激增（大量投放静态图）</td>
+    <td class="center">147～669</td>
+    <td class="center">8～139</td>
+  </tr>
+  <tr>
+    <td>4/19～4/21</td>
+    <td>IB重新扩大</td>
+    <td class="center">24～37</td>
+    <td class="center">55～280</td>
+  </tr>
+  <tr class="green">
+    <td class="strong">4/22～至今</td>
+    <td><strong>新素材投放趋于稳定 → 条件趋于一致</strong></td>
+    <td class="center">30～145</td>
+    <td class="center">90～186</td>
+  </tr>
+</table>
+
+<!-- 4. 留存率比较 -->
+<h1>4. 素材条件统一前后的留存率比较</h1>
+
+<h2>4-1. 加权平均留存率（以CV数量加权）</h2>
+
+<table>
+  <tr>
+    <th rowspan="2" style="width:8%">指标</th>
+    <th colspan="3" style="background-color:#C55A11;">Before（～4/19）<br>存在素材投放偏差</th>
+    <th colspan="3" style="background-color:#375623;">After（4/22～）<br>条件统一后</th>
+  </tr>
+  <tr>
+    <th style="background-color:#FCE4D6; color:#222;">EB</th>
+    <th style="background-color:#FCE4D6; color:#222;">IB</th>
+    <th style="background-color:#FCE4D6; color:#222;">差值</th>
+    <th style="background-color:#E2EFDA; color:#222;">EB</th>
+    <th style="background-color:#E2EFDA; color:#222;">IB</th>
+    <th style="background-color:#E2EFDA; color:#222;">差值</th>
+  </tr>
+  <tr>
+    <td class="label center">d1_rr</td>
+    <td class="center orange">2.02%</td>
+    <td class="center orange">3.02%</td>
+    <td class="center orange"><span class="red">−1.01%（IB占优）</span></td>
+    <td class="center green"><strong>10.17%</strong></td>
+    <td class="center green">8.18%</td>
+    <td class="center green"><strong class="win">+2.00%（EB占优）✅</strong></td>
+  </tr>
+  <tr>
+    <td class="label center">d3_rr</td>
+    <td class="center orange">0.77%</td>
+    <td class="center orange">1.66%</td>
+    <td class="center orange"><span class="red">−0.89%（IB占优）</span></td>
+    <td class="center green"><strong>5.10%</strong></td>
+    <td class="center green">4.32%</td>
+    <td class="center green"><strong class="win">+0.78%（EB占优）✅</strong></td>
+  </tr>
+  <tr>
+    <td class="label center">总CV</td>
+    <td class="center" colspan="2">EB 3,120 / IB 2,646</td>
+    <td class="center">—</td>
+    <td class="center" colspan="2">EB 570 / IB 709</td>
+    <td class="center">—</td>
+  </tr>
+</table>
+
+<h2>4-2. After期间（4/22～）逐日 d1_rr 详情</h2>
+
+<table>
+  <tr>
+    <th style="width:10%">日期</th>
+    <th>EB CV</th>
+    <th>EB d1_rr</th>
+    <th>EB d3_rr</th>
+    <th>IB CV</th>
+    <th>IB d1_rr</th>
+    <th>IB d3_rr</th>
+    <th>d1胜者</th>
+  </tr>
+  <tr>
+    <td class="center">4/22</td>
+    <td class="center">30</td><td class="center">6.7%</td><td class="center">3.3%</td>
+    <td class="center">90</td><td class="center">4.4%</td><td class="center">5.6%</td>
+    <td class="center green"><strong class="win">✅ EB</strong></td>
+  </tr>
+  <tr style="background:#fafafa">
+    <td class="center">4/23</td>
+    <td class="center">74</td><td class="center">9.5%</td><td class="center">5.4%</td>
+    <td class="center">138</td><td class="center">10.1%</td><td class="center">5.8%</td>
+    <td class="center orange"><span class="red">❌ IB（微弱差距）</span></td>
+  </tr>
+  <tr>
+    <td class="center">4/24</td>
+    <td class="center">145</td><td class="center"><strong>15.2%</strong></td><td class="center">8.3%</td>
+    <td class="center">118</td><td class="center">11.9%</td><td class="center">1.7%</td>
+    <td class="center green"><strong class="win">✅ EB</strong></td>
+  </tr>
+  <tr style="background:#fafafa">
+    <td class="center">4/25</td>
+    <td class="center">104</td><td class="center">9.6%</td><td class="center">1.0%</td>
+    <td class="center">71</td><td class="center">11.3%</td><td class="center">4.2%</td>
+    <td class="center orange"><span class="red">❌ IB（微弱差距）</span></td>
+  </tr>
+  <tr>
+    <td class="center">4/26</td>
+    <td class="center">139</td><td class="center">7.2%</td><td class="center">—</td>
+    <td class="center">186</td><td class="center">6.5%</td><td class="center">—</td>
+    <td class="center green"><strong class="win">✅ EB</strong></td>
+  </tr>
+  <tr style="background:#fafafa">
+    <td class="center">4/27</td>
+    <td class="center">78</td><td class="center"><strong>9.0%</strong></td><td class="center">—</td>
+    <td class="center">106</td><td class="center">5.7%</td><td class="center">—</td>
+    <td class="center green"><strong class="win">✅ EB</strong></td>
+  </tr>
+  <tr style="background:#1F3864; color:#fff; font-weight:bold;">
+    <td class="center" style="color:#fff;">合计</td>
+    <td class="center" style="color:#fff;">570</td>
+    <td class="center" style="color:#fff;">10.17%</td>
+    <td class="center" style="color:#fff;">5.10%</td>
+    <td class="center" style="color:#fff;">709</td>
+    <td class="center" style="color:#fff;">8.18%</td>
+    <td class="center" style="color:#fff;">4.32%</td>
+    <td class="center" style="color:#fff;">EB 4胜 / IB 2胜</td>
+  </tr>
+</table>
+
+<!-- 5. 分析讨论 -->
+<h1>5. 分析讨论</h1>
+
+<h2>5-1. 为何算法导致素材投放出现偏差</h2>
+<ul>
+  <li>YouTube算法通过学习跳转目的地的"转化效率"来优化投放</li>
+  <li><strong>IB：</strong>算法学习到"视频观看→点击→应用内完成"这一短路径，因此优先投放视频</li>
+  <li><strong>EB：</strong>跳转至外部浏览器在"短期CV最大化"方面看似不利，因此算法优先投放点击率高的静态图</li>
+  <li>结果，本应比较的浏览器类型效果被素材投放比例的偏差所掩盖</li>
+</ul>
+
+<h2>5-2. EB逆转IB的原因</h2>
+<ul>
+  <li>由于浏览器游戏的设计是在外部浏览器而非应用内浏览器中运行，<strong>EB用户能够更流畅地游玩游戏</strong></li>
+  <li>流畅的游玩环境 → 直接影响次日及后续的回访率（留存率）</li>
+  <li>此趋势已在公司内部其他媒体中得到验证（EB &gt; IB），<strong>YouTube版位也开始呈现出相同规律</strong></li>
+</ul>
+
+<h2>5-3. Before期IB占优属于噪声数据</h2>
+<div class="note">
+  Before期（～4/19）IB超过EB的d1_rr差值（−1.01pt），并非浏览器类型的效果差异，<strong>判断为素材投放偏差（IB→集中视频，EB→集中静态图）所致。</strong>
+</div>
+
+<!-- 6. 当前结论 -->
+<h1>6. 当前结论（暂定）</h1>
+
+<div class="conclusion">
+  在YouTube New Discovery版位中，<strong>4/22以后消除素材投放偏差的数据显示，外部浏览器（EB）在d1、d3留存率两项指标上均超过应用内浏览器（IB）</strong>，与公司内部其他媒体已验证的规律"EB &gt; IB"趋于一致。<br><br>
+  ※ 由于样本量较少（EB 570CV / IB 709CV），d7、d15尚未确定，本结论为暂定阶段。
+</div>
+
+<!-- 7. 后续待确认事项 -->
+<h1>7. 后续待确认事项</h1>
+
+<table>
+  <tr>
+    <th style="width:18%">时间</th>
+    <th>确认内容</th>
+    <th>意义</th>
+  </tr>
+  <tr>
+    <td class="label">即时</td>
+    <td>EB/IB各广告系列当前的视频：静态图投放比例（管理后台）</td>
+    <td>定量确认素材偏差是否已实际消除</td>
+  </tr>
+  <tr>
+    <td class="label">5月上旬（d7确定）</td>
+    <td>4/22～4/25的 d7_rr</td>
+    <td>d1的优势能否持续至d7。若持续，则EB &gt; IB的结论将更加确定</td>
+  </tr>
+  <tr>
+    <td class="label">5月中旬（d15确定）</td>
+    <td>4/22～的 d15_rr 及 FirstpayCV 走势</td>
+    <td>验证是否与付费贡献直接相关。若CPA发生逆转，则可作为调整预算分配的依据</td>
+  </tr>
+</table>
+
+<hr>
+<p style="text-align:center; color:#595959; font-size:9.5pt;">― 以上 ―</p>
+
+</body>
+</html>

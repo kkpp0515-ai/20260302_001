@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: 'Meiryo', 'Arial', sans-serif; font-size: 11pt; color: #222; margin: 40px 60px; }
+  h1 { font-size: 16pt; color: #1F3864; border-bottom: 2px solid #1F3864; padding-bottom: 4px; margin-top: 28px; margin-bottom: 8px; }
+  h2 { font-size: 13pt; color: #2E75B6; border-bottom: 1px solid #2E75B6; padding-bottom: 2px; margin-top: 20px; margin-bottom: 6px; }
+  h3 { font-size: 11pt; color: #1F3864; font-weight: bold; margin-top: 14px; margin-bottom: 4px; }
+  p  { margin: 5px 0 8px 0; line-height: 1.6; }
+  ul { margin: 4px 0 8px 0; padding-left: 20px; line-height: 1.7; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px 0; font-size: 10.5pt; }
+  th { background-color: #1F3864; color: #fff; padding: 7px 10px; text-align: center; font-weight: bold; border: 1px solid #aaa; }
+  td { padding: 6px 10px; border: 1px solid #ccc; vertical-align: middle; }
+  .label  { background-color: #f2f2f2; font-weight: bold; }
+  .green  { background-color: #E2EFDA; }
+  .orange { background-color: #FCE4D6; }
+  .blue   { background-color: #D6E4F0; }
+  .center { text-align: center; }
+  .right  { text-align: right; }
+  .note {
+    background-color: #D6E4F0;
+    border-left: 5px solid #2E75B6;
+    padding: 10px 14px;
+    margin: 10px 0;
+    line-height: 1.7;
+    font-size: 10.5pt;
+    color: #1F3864;
+  }
+  .conclusion {
+    background-color: #E2EFDA;
+    border-left: 5px solid #375623;
+    padding: 10px 14px;
+    margin: 10px 0;
+    line-height: 1.7;
+    font-size: 10.5pt;
+    color: #1a3a10;
+  }
+  .title-block { text-align: center; margin-bottom: 30px; }
+  .title-block h0 { font-size: 20pt; color: #1F3864; font-weight: bold; margin-bottom: 6px; }
+  .title-block .sub { color: #595959; font-size: 10.5pt; }
+  .win  { color: #375623; font-weight: bold; }
+  .lose { color: #C00000; font-weight: bold; }
+  .red  { color: #C00000; }
+  .strong { font-weight: bold; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 24px 0; }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <div class="title-block h0" style="font-size:20pt; color:#1F3864; font-weight:bold; margin-bottom:6px;">
+    EB / IB キャンペーン 効果分析レポート
+  </div>
+  <p class="sub">しんちゃん &nbsp;|&nbsp; YouTube New Discovery &nbsp;|&nbsp; 2026年4月（暫定版）</p>
+  <p class="sub">作成日：2026年4月28日</p>
+</div>
+
+<hr>
+
+<!-- 1. 分析概要 -->
+<h1>1. 分析概要</h1>
+<p>本レポートは、YouTube New Discoveryにおける<strong>外部ブラウザ（EB：External Browser）</strong>と<strong>アプリ内ブラウザ（IB：In-App Browser）</strong>の2キャンペーンの効果を比較・分析したものです。</p>
+
+<table>
+  <tr><th style="width:22%">項目</th><th>内容</th></tr>
+  <tr><td class="label">分析期間</td><td>2026年4月1日〜4月28日</td></tr>
+  <tr><td class="label">比較対象</td><td>ja_NewDiscoveryEBand（EB）　vs　ja_NewDiscoveryIBand（IB）</td></tr>
+  <tr><td class="label">配信面</td><td>YouTube New Discovery</td></tr>
+  <tr><td class="label">比較指標</td><td>d1 / d3 / d7 リテンションレート、CPA、CreateroleCV</td></tr>
+  <tr><td class="label">EB・IBの違い</td><td>EB：外部ブラウザへ遷移　　IB：アプリ内ブラウザで遷移（その他条件は統一）</td></tr>
+</table>
+
+<!-- 2. キャンペーン基本パフォーマンス -->
+<h1>2. キャンペーン基本パフォーマンス（4月合計）</h1>
+
+<table>
+  <tr>
+    <th style="width:22%">指標</th>
+    <th>EBand（外部ブラウザ）</th>
+    <th>IBand（アプリ内ブラウザ）</th>
+    <th>差異</th>
+  </tr>
+  <tr>
+    <td class="label">消費予算</td>
+    <td class="center">6,646</td>
+    <td class="center">8,892</td>
+    <td class="center">EB △2,246</td>
+  </tr>
+  <tr>
+    <td class="label">FirstpayCV</td>
+    <td class="center">14件</td>
+    <td class="center">31件</td>
+    <td class="center orange"><span class="red">EB △17件</span></td>
+  </tr>
+  <tr>
+    <td class="label">FirstpayCPA</td>
+    <td class="center orange"><span class="red">475</span></td>
+    <td class="center">287</td>
+    <td class="center orange"><span class="red">EB +188（高コスト）</span></td>
+  </tr>
+  <tr>
+    <td class="label">CreateroleCV</td>
+    <td class="center">3,751件</td>
+    <td class="center">3,770件</td>
+    <td class="center">ほぼ同数</td>
+  </tr>
+  <tr>
+    <td class="label">CreateroleCPA</td>
+    <td class="center green"><strong>1.77 ✅</strong></td>
+    <td class="center">2.36</td>
+    <td class="center green"><strong>EB △0.59（低コスト）✅</strong></td>
+  </tr>
+</table>
+
+<div class="note">
+  ⚠️ 表面上はIBがFirstpayCPAで優位に見えるが、後述のクリエイティブ配信偏差が主因であり、正確な比較にはなっていない。
+</div>
+
+<!-- 3. クリエイティブ配信偏差 -->
+<h1>3. 重要発見：クリエイティブ配信偏差が比較を歪めていた</h1>
+
+<h2>3-1. 何が起きていたか</h2>
+<p>EBとIBは動画・静止画クリエイティブをともに同条件で入稿したが、<strong>YouTubeのアルゴリズムが各キャンペーンに対して異なるクリエイティブを優先配信</strong>した。</p>
+
+<table>
+  <tr>
+    <th style="width:20%">キャンペーン</th>
+    <th>優先配信されたクリエイティブ</th>
+    <th>CV数への影響</th>
+  </tr>
+  <tr class="blue">
+    <td class="strong">IBand（アプリ内）</td>
+    <td>動画クリエイティブ中心</td>
+    <td>CV量多（102〜368件/日）</td>
+  </tr>
+  <tr class="orange">
+    <td class="strong">EBand（外部）</td>
+    <td>静止画クリエイティブ中心</td>
+    <td>CV量少（45〜219件/日）</td>
+  </tr>
+</table>
+
+<p>この偏差は<strong>4/8〜4/13に最も顕著</strong>となり、IBが圧倒的なCV量を獲得した一方で、EBは静止画中心の少量配信に留まった。</p>
+
+<h2>3-2. 4/20：クリエイティブ追加有効化による転換点</h2>
+<p>4/20に新たなクリエイティブを有効化したことで、YouTubeアルゴリズムが徐々に両者へバランスよく配信し始め、<strong>4/22頃から条件が近似</strong>。</p>
+
+<table>
+  <tr>
+    <th style="width:18%">期間</th>
+    <th>状況</th>
+    <th style="width:18%">EB CV/日</th>
+    <th style="width:18%">IB CV/日</th>
+  </tr>
+  <tr class="orange">
+    <td class="strong">4/3〜4/14</td>
+    <td>配信偏差フェーズ（IB→動画、EB→静止画）</td>
+    <td class="center">45〜219</td>
+    <td class="center">102〜368</td>
+  </tr>
+  <tr>
+    <td>4/15〜4/18</td>
+    <td>EB一時爆増（静止画大量配信）</td>
+    <td class="center">147〜669</td>
+    <td class="center">8〜139</td>
+  </tr>
+  <tr>
+    <td>4/19〜4/21</td>
+    <td>IB再拡大</td>
+    <td class="center">24〜37</td>
+    <td class="center">55〜280</td>
+  </tr>
+  <tr class="green">
+    <td class="strong">4/22〜現在</td>
+    <td><strong>新クリエイティブ配信安定化 → 条件が近似</strong></td>
+    <td class="center">30〜145</td>
+    <td class="center">90〜186</td>
+  </tr>
+</table>
+
+<!-- 4. RR比較 -->
+<h1>4. クリエイティブ条件統一 前後のリテンション比較</h1>
+
+<h2>4-1. 加重平均リテンションレート（CV数で重み付け）</h2>
+
+<table>
+  <tr>
+    <th rowspan="2" style="width:8%">指標</th>
+    <th colspan="3" style="background-color:#C55A11;">Before（〜4/19）<br>クリエイティブ偏差あり</th>
+    <th colspan="3" style="background-color:#375623;">After（4/22〜）<br>条件統一後</th>
+  </tr>
+  <tr>
+    <th style="background-color:#FCE4D6; color:#222;">EB</th>
+    <th style="background-color:#FCE4D6; color:#222;">IB</th>
+    <th style="background-color:#FCE4D6; color:#222;">差</th>
+    <th style="background-color:#E2EFDA; color:#222;">EB</th>
+    <th style="background-color:#E2EFDA; color:#222;">IB</th>
+    <th style="background-color:#E2EFDA; color:#222;">差</th>
+  </tr>
+  <tr>
+    <td class="label center">d1_rr</td>
+    <td class="center orange">2.02%</td>
+    <td class="center orange">3.02%</td>
+    <td class="center orange"><span class="red">−1.01%（IB優位）</span></td>
+    <td class="center green"><strong>10.17%</strong></td>
+    <td class="center green">8.18%</td>
+    <td class="center green"><strong class="win">+2.00%（EB優位）✅</strong></td>
+  </tr>
+  <tr>
+    <td class="label center">d3_rr</td>
+    <td class="center orange">0.77%</td>
+    <td class="center orange">1.66%</td>
+    <td class="center orange"><span class="red">−0.89%（IB優位）</span></td>
+    <td class="center green"><strong>5.10%</strong></td>
+    <td class="center green">4.32%</td>
+    <td class="center green"><strong class="win">+0.78%（EB優位）✅</strong></td>
+  </tr>
+  <tr>
+    <td class="label center">総CV</td>
+    <td class="center" colspan="2">EB 3,120 / IB 2,646</td>
+    <td class="center">—</td>
+    <td class="center" colspan="2">EB 570 / IB 709</td>
+    <td class="center">—</td>
+  </tr>
+</table>
+
+<h2>4-2. After期間（4/22〜）日別 d1_rr 詳細</h2>
+
+<table>
+  <tr>
+    <th style="width:10%">日付</th>
+    <th>EB CV</th>
+    <th>EB d1_rr</th>
+    <th>EB d3_rr</th>
+    <th>IB CV</th>
+    <th>IB d1_rr</th>
+    <th>IB d3_rr</th>
+    <th>d1勝者</th>
+  </tr>
+  <tr>
+    <td class="center">4/22</td>
+    <td class="center">30</td><td class="center">6.7%</td><td class="center">3.3%</td>
+    <td class="center">90</td><td class="center">4.4%</td><td class="center">5.6%</td>
+    <td class="center green"><strong class="win">✅ EB</strong></td>
+  </tr>
+  <tr style="background:#fafafa">
+    <td class="center">4/23</td>
+    <td class="center">74</td><td class="center">9.5%</td><td class="center">5.4%</td>
+    <td class="center">138</td><td class="center">10.1%</td><td class="center">5.8%</td>
+    <td class="center orange"><span class="red">❌ IB（僅差）</span></td>
+  </tr>
+  <tr>
+    <td class="center">4/24</td>
+    <td class="center">145</td><td class="center"><strong>15.2%</strong></td><td class="center">8.3%</td>
+    <td class="center">118</td><td class="center">11.9%</td><td class="center">1.7%</td>
+    <td class="center green"><strong class="win">✅ EB</strong></td>
+  </tr>
+  <tr style="background:#fafafa">
+    <td class="center">4/25</td>
+    <td class="center">104</td><td class="center">9.6%</td><td class="center">1.0%</td>
+    <td class="center">71</td><td class="center">11.3%</td><td class="center">4.2%</td>
+    <td class="center orange"><span class="red">❌ IB（僅差）</span></td>
+  </tr>
+  <tr>
+    <td class="center">4/26</td>
+    <td class="center">139</td><td class="center">7.2%</td><td class="center">—</td>
+    <td class="center">186</td><td class="center">6.5%</td><td class="center">—</td>
+    <td class="center green"><strong class="win">✅ EB</strong></td>
+  </tr>
+  <tr style="background:#fafafa">
+    <td class="center">4/27</td>
+    <td class="center">78</td><td class="center"><strong>9.0%</strong></td><td class="center">—</td>
+    <td class="center">106</td><td class="center">5.7%</td><td class="center">—</td>
+    <td class="center green"><strong class="win">✅ EB</strong></td>
+  </tr>
+  <tr style="background:#1F3864; color:#fff; font-weight:bold;">
+    <td class="center" style="color:#fff;">合計</td>
+    <td class="center" style="color:#fff;">570</td>
+    <td class="center" style="color:#fff;">10.17%</td>
+    <td class="center" style="color:#fff;">5.10%</td>
+    <td class="center" style="color:#fff;">709</td>
+    <td class="center" style="color:#fff;">8.18%</td>
+    <td class="center" style="color:#fff;">4.32%</td>
+    <td class="center" style="color:#fff;">EB 4勝 / IB 2勝</td>
+  </tr>
+</table>
+
+<!-- 5. 考察 -->
+<h1>5. 考察</h1>
+
+<h2>5-1. なぜアルゴリズムがクリエイティブ配信を偏らせたか</h2>
+<ul>
+  <li>YouTubeのアルゴリズムは遷移先の「コンバージョン効率」を学習して配信を最適化する</li>
+  <li><strong>IB：</strong>動画視聴→タップ→アプリ内で完結という短い遷移パスを学習し、動画を優遇</li>
+  <li><strong>EB：</strong>外部ブラウザへの遷移は「直近CV最大化」の観点では不利に見えるため、クリック率の高い静止画を優遇</li>
+  <li>結果として、本来比較したいブラウザ種別の効果がクリエイティブ配信比率の偏差に隠蔽された</li>
+</ul>
+
+<h2>5-2. EBがIBを逆転した理由</h2>
+<ul>
+  <li>ブラウザゲームはアプリ内ブラウザではなく外部ブラウザで動作する設計のため、<strong>EBユーザーのほうがゲームを快適にプレイできる</strong></li>
+  <li>快適なプレイ環境 → 翌日以降の再訪（リテンション）に直接影響</li>
+  <li>この傾向は社内他媒体でもEB &gt; IBとして確認済みであり、<strong>YouTube面でも同様のパターンが現れ始めている</strong></li>
+</ul>
+
+<h2>5-3. Before期のIB優位はノイズだった</h2>
+<div class="note">
+  Before期（〜4/19）でIBがEBを上回っていたd1_rr差（−1.01pt）は、ブラウザ種別の効果差ではなく、<strong>クリエイティブ配信偏差（IB→動画集中、EB→静止画集中）によるものと判断される。</strong>
+</div>
+
+<!-- 6. 結論 -->
+<h1>6. 現時点の結論（暫定）</h1>
+
+<div class="conclusion">
+  YouTube New Discovery面においても、<strong>クリエイティブ配信偏差が除去された4/22以降のデータでは、外部ブラウザ（EB）がアプリ内ブラウザ（IB）を d1・d3リテンションレートの両指標で上回っており</strong>、社内他媒体の知見「EB &gt; IB」との整合が確認されつつある。<br><br>
+  ※ サンプル数が少なく（EB 570CV / IB 709CV）、d7・d15は未確定のため、本結論は暫定段階。
+</div>
+
+<!-- 7. 今後の確認事項 -->
+<h1>7. 今後の確認事項</h1>
+
+<table>
+  <tr>
+    <th style="width:18%">時期</th>
+    <th>確認内容</th>
+    <th>意義</th>
+  </tr>
+  <tr>
+    <td class="label">即時</td>
+    <td>EB/IB各キャンペーンの現在の動画：静止画 配信比率（管理画面）</td>
+    <td>クリエイティブ偏差が実際に解消されているかを定量確認</td>
+  </tr>
+  <tr>
+    <td class="label">5月上旬（d7確定）</td>
+    <td>4/22〜4/25の d7_rr</td>
+    <td>d1の優位がd7まで持続するか。持続すればEB &gt; IB確定に近づく</td>
+  </tr>
+  <tr>
+    <td class="label">5月中旬（d15確定）</td>
+    <td>4/22〜の d15_rr および FirstpayCV 推移</td>
+    <td>課金貢献に直結するかを検証。CPAの逆転が起きれば予算配分変更の根拠に</td>
+  </tr>
+</table>
+
+<hr>
+<p style="text-align:center; color:#595959; font-size:9.5pt;">― 以上 ―</p>
+
+</body>
+</html>

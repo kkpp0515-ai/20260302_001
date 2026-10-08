@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node gen_adn.js kakegurui \"C:/Users/kyono/OneDrive/Desktop/AI/AntiGravity_test_20260224/Tableau日時レポート/kakegurui全体/Predict_ROAS - 2026-06-09T142057.901.csv\")"
+    ]
+  }
+}

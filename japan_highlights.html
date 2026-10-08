@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本の素晴らしいところ</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+      background: #111;
+      color: #1a1a1a;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* ===== SLIDE WRAPPER ===== */
+    .slideshow {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ===== SLIDE 0 — TITLE ===== */
+    .slide-title {
+      background: #c0392b;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      text-align: center;
+      color: white;
+    }
+
+    .slide-title .deco {
+      font-size: 6rem;
+      line-height: 1;
+      opacity: 0.2;
+      position: absolute;
+    }
+
+    .slide-title .deco-tl { top: 40px; left: 60px; }
+    .slide-title .deco-br { bottom: 40px; right: 60px; }
+
+    .slide-title .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      font-weight: 700;
+    }
+
+    .slide-title h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    .slide-title .subtitle {
+      font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+      opacity: 0.75;
+      letter-spacing: 0.12em;
+      margin-top: 4px;
+    }
+
+    .slide-title .start-hint {
+      margin-top: 40px;
+      font-size: 0.8rem;
+      opacity: 0.5;
+      letter-spacing: 0.2em;
+    }
+
+    /* ===== SLIDE 1-3 — CONTENT ===== */
+    .slide-content {
+      background: #faf8f5;
+      flex-direction: row;
+    }
+
+    .slide-left {
+      width: 38%;
+      background: #c0392b;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 40px;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .slide-left .num {
+      font-size: clamp(5rem, 10vw, 9rem);
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0.15;
+      position: absolute;
+      top: 32px;
+      left: 40px;
+    }
+
+    .slide-left .icon {
+      font-size: clamp(4rem, 8vw, 6.5rem);
+    }
+
+    .slide-left .cat {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.75;
+      text-align: center;
+    }
+
+    .slide-left h2 {
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .slide-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(32px, 5vw, 72px);
+      gap: 28px;
+    }
+
+    .slide-right .lead {
+      font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+      line-height: 2;
+      color: #444;
+      border-left: 4px solid #c0392b;
+      padding-left: 20px;
+    }
+
+    .facts {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .fact {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: white;
+      border: 1.5px solid #e8e0d8;
+      border-radius: 4px;
+      padding: 14px 18px;
+      box-shadow: 2px 2px 0 #e0d8d0;
+    }
+
+    .fact-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .fact-text {
+      font-size: clamp(0.82rem, 1.3vw, 0.95rem);
+      line-height: 1.7;
+      color: #333;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: transparent;
+      border: 1.5px solid #c0392b;
+      color: #c0392b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ===== SLIDE 4 — CLOSE ===== */
+    .slide-close {
+      background: #1a1a1a;
+      color: white;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .slide-close .icons {
+      font-size: 3rem;
+      letter-spacing: 0.3em;
+      opacity: 0.6;
+    }
+
+    .slide-close h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .slide-close p {
+      font-size: 1rem;
+      opacity: 0.5;
+      letter-spacing: 0.15em;
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: white;
+      border: 2px solid #1a1a1a;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+      box-shadow: 2px 2px 0 #1a1a1a;
+    }
+
+    .nav-btn:hover { background: #c0392b; color: white; border-color: #c0392b; }
+    .nav-btn:disabled { opacity: 0.25; cursor: default; }
+    .nav-btn:disabled:hover { background: white; color: #1a1a1a; border-color: #1a1a1a; }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .dot.active {
+      background: white;
+      transform: scale(1.3);
+    }
+
+    /* Slide counter */
+    .counter {
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.15em;
+      z-index: 100;
+    }
+
+    /* Keyboard hint */
+    .key-hint {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.1em;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+<div class="slideshow" id="slideshow">
+
+  <!-- SLIDE 0: Title -->
+  <div class="slide slide-title active" data-index="0">
+    <span class="deco deco-tl">🌸</span>
+    <span class="deco deco-br">⛩️</span>
+    <div class="eyebrow">JAPAN HIGHLIGHTS</div>
+    <h1>日本の<br>素晴らしいところ</h1>
+    <div class="subtitle">WHAT MAKES JAPAN SPECIAL — 3 HIGHLIGHTS</div>
+    <div class="start-hint">→ クリックまたはキーボードで次へ</div>
+  </div>
+
+  <!-- SLIDE 1: Food -->
+  <div class="slide slide-content" data-index="1">
+    <div class="slide-left">
+      <div class="num">01</div>
+      <div class="icon">🍱</div>
+      <div class="cat">FOOD CULTURE</div>
+      <h2>食文化の<br>圧倒的な豊かさ</h2>
+    </div>
+    <div class="slide-right">
+      <p class="lead">
+        寿司・ラーメン・天ぷら・懐石料理など世界に誇る料理の多様性。
+        東京だけでミシュラン星付きレストランの数が世界一を誇り、
+        コンビニのおにぎり一つにも職人的なこだわりが詰まっている。
+      </p>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-icon">🏆</span>
+          <span class="fact-text">東京のミシュラン星付き店舗数は世界トップクラス（2024年時点で200軒超）</span>
+        </div>
+        <div class="fact">
+          <span class="fact-icon">🌍</span>
+          <span class="fact-text">「うま味（Umami）」は日本発の概念として世界の料理界に定着</span>
+        </div>
+        <div class="fact">
+          <span class="fact-icon">💴</span>
+          <span class="fact-text">コンビニ飯・屋台・高級割烹まで、あらゆる価格帯で高品質を実現</span>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">寿司</span>
+        <span class="tag">ラーメン</span>
+        <span class="tag">うま味</span>
+        <span class="tag">ミシュラン</span>
+        <span class="tag">コンビニ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: Infrastructure -->
+  <div class="slide slide-content" data-index="2">
+    <div class="slide-left">
+      <div class="num">02</div>
+      <div class="icon">🚅</div>
+      <div class="cat">INFRASTRUCTURE</div>
+      <h2>世界最高水準の<br>公共インフラ</h2>
+    </div>
+    <div class="slide-right">
+      <p class="lead">
+        新幹線の平均遅延時間は1分以内、電車・バスの定時運行は「当たり前」の文化。
+        清潔な街・安全な治安・24時間使えるコンビニが組み合わさり、
+        世界中の旅行者が「住みやすい国」として挙げ続けている。
+      </p>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-icon">⏱️</span>
+          <span class="fact-text">新幹線の平均遅延：36秒（JR東海・東海道新幹線 2023年実績）</span>
+        </div>
+        <div class="fact">
+          <span class="fact-icon">🕊️</span>
+          <span class="fact-text">世界治安ランキング（Global Peace Index）で常にトップ10入り</span>
+        </div>
+        <div class="fact">
+          <span class="fact-icon">🏪</span>
+          <span class="fact-text">全国のコンビニ店舗数 約5万6千店、24時間365日対応</span>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">新幹線</span>
+        <span class="tag">定時運行</span>
+        <span class="tag">治安の良さ</span>
+        <span class="tag">清潔</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Culture -->
+  <div class="slide slide-content" data-index="3">
+    <div class="slide-left">
+      <div class="num">03</div>
+      <div class="icon">🎎</div>
+      <div class="cat">CULTURE & CRAFT</div>
+      <h2>伝統と革新が<br>共存する文化</h2>
+    </div>
+    <div class="slide-right">
+      <p class="lead">
+        茶道・能・歌舞伎など数百年の伝統芸能を守りながら、
+        アニメ・マンガ・ゲームという新たな文化を世界に発信。
+        「カワイイ」「オタク」が国際語になるほど、
+        日本の文化的影響力はソフトパワーとして機能している。
+      </p>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-icon">📺</span>
+          <span class="fact-text">日本のアニメ・マンガ市場は世界で推定2.7兆円規模（2023年）</span>
+        </div>
+        <div class="fact">
+          <span class="fact-icon">🏛️</span>
+          <span class="fact-text">無形文化遺産に登録された和食・能楽・歌舞伎・和紙など多数</span>
+        </div>
+        <div class="fact">
+          <span class="fact-icon">🌐</span>
+          <span class="fact-text">「クールジャパン」戦略でポップカルチャーを国家ブランドに活用</span>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">アニメ</span>
+        <span class="tag">マンガ</span>
+        <span class="tag">伝統芸能</span>
+        <span class="tag">カワイイ</span>
+        <span class="tag">ゲーム</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: Close -->
+  <div class="slide slide-close" data-index="4">
+    <div class="icons">🌸 🗾 ⛩️</div>
+    <h2>THANK YOU</h2>
+    <p>JAPAN — A COUNTRY LIKE NO OTHER</p>
+  </div>
+
+</div>
+
+<!-- Counter -->
+<div class="counter" id="counter">1 / 5</div>
+
+<!-- Key hint -->
+<div class="key-hint">← → or click</div>
+
+<!-- Navigation -->
+<nav class="nav">
+  <button class="nav-btn" id="prevBtn" disabled>&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="nextBtn">&#8594;</button>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const dotsEl  = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', `Slide ${i + 1}`);
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = Math.max(0, Math.min(n, total - 1));
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    counter.textContent = `${current + 1} / ${total}`;
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') goTo(current + 1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')                     goTo(current - 1);
+  });
+
+  // Click anywhere on slide to advance
+  document.getElementById('slideshow').addEventListener('click', e => {
+    if (!e.target.closest('.nav')) goTo(current + 1);
+  });
+</script>
+</body>
+</html>

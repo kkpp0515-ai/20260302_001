@@ -232,6 +232,37 @@
     document.getElementById('exportAllBtn').disabled = !ok;
     document.querySelectorAll('.save-single').forEach(b => { b.disabled = !ok; });
   }
+  // ffmpeg.wasm: WebM録画をWindows互換のMP4(H264+AAC)に変換
+  let _ffmpegReady = null;
+  async function loadFFmpegWasm() {
+    if (_ffmpegReady) return _ffmpegReady;
+    _ffmpegReady = (async () => {
+      const { FFmpeg } = await import('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
+      const { toBlobURL } = await import('https://unpkg.com/@ffmpeg/util@0.12.1/dist/esm/index.js');
+      const ff = new FFmpeg();
+      const base = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
+      await ff.load({
+        coreURL: await toBlobURL(base + '/ffmpeg-core.js', 'text/javascript'),
+        wasmURL: await toBlobURL(base + '/ffmpeg-core.wasm', 'application/wasm'),
+      });
+      return ff;
+    })();
+    return _ffmpegReady;
+  }
+  async function toRealMp4(blob, onStatus) {
+    onStatus('ffmpegを読み込み中 (初回のみ)...');
+    const ff = await loadFFmpegWasm();
+    const { fetchFile } = await import('https://unpkg.com/@ffmpeg/util@0.12.1/dist/esm/index.js');
+    onStatus('MP4に変換中...');
+    const id = Date.now();
+    await ff.writeFile('in_' + id + '.webm', await fetchFile(blob));
+    await ff.exec(['-i', 'in_' + id + '.webm', '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', '-movflags', '+faststart', 'out_' + id + '.mp4']);
+    const data = await ff.readFile('out_' + id + '.mp4');
+    await ff.deleteFile('in_' + id + '.webm');
+    await ff.deleteFile('out_' + id + '.mp4');
+    return new Blob([data.buffer], { type: 'video/mp4' });
+  }
+
   async function ensureAudio() {
     if (!aCtx) {
       aCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -296,7 +327,14 @@
     render();
     s.blob = await done;
     state.video.muted = true; if(hasEndCard) state.endCard.muted = true;
-    drawSlot(k, false); return s.blob;
+    drawSlot(k, false);
+
+    // WebMで録画された場合、ffmpegでWindows互換MP4に変換
+    if (!s.blob.type.includes('mp4')) {
+      s.blob = await toRealMp4(s.blob, msg => { document.getElementById('status').innerText = msg; });
+    }
+    document.getElementById('status').innerText = '変換完了';
+    return s.blob;
   }
   document.getElementById('exportAllBtn').onclick = async () => {
     const exportBtn = document.getElementById('exportAllBtn');

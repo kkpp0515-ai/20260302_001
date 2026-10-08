@@ -1,0 +1,11 @@
+const fs=require('fs'),path=require('path');
+const dir=process.argv[2];
+const app=path.join(dir,'app.js'),html=path.join(dir,'index.html');
+let js=fs.readFileSync(app,'utf8'),page=fs.readFileSync(html,'utf8');
+if(js.includes("'witch-apple-ja'"))throw Error('Already added');
+js=js.replace('const bannerTemplates={',"const bannerTemplates={'witch-apple-ja':{file:'scimagic-frame-witch-apple-ja.png',label:'魔女（縦型・りんご・日本語）',qr:{x:169,y:905,size:640}},");
+page=page.replace('<option value="original">','<option value="witch-apple-ja">魔女（縦型・りんご・日本語）</option><option value="original">').replace(/app\.js\?v=[^"']+/, 'app.js?v=witch-apple-ja-1');
+if(!page.includes('value="witch-apple-ja"'))throw Error('Option missing');
+fs.writeFileSync(app,js);fs.writeFileSync(html,page);
+fs.copyFileSync('C:/Users/kyono/AppData/Local/Temp/scimagic-band-source.png',path.join(dir,'scimagic-frame-witch-apple-ja.png'));
+console.log('Added template:',dir);

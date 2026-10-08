@@ -1,0 +1,1 @@
+-keep class com.antigravity.conveniwalk.data.entity.** { *; }

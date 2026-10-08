@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LINE Customer JSON Converter</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #1f2933;
+      --muted: #657386;
+      --line: #d9e0e8;
+      --primary: #1463ff;
+      --primary-hover: #0f54d7;
+      --danger: #b42318;
+      --success: #087443;
+      --code-bg: #111827;
+      --code-text: #e5e7eb;
+      --shadow: 0 12px 32px rgba(31, 41, 51, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Noto Sans JP", "Microsoft YaHei", "Hiragino Sans", "Yu Gothic", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 32px auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      flex: 0 0 auto;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .lang-button {
+      min-height: 32px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .lang-button[aria-pressed="true"] {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-panel {
+      padding: 22px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--text);
+      background: #fff;
+      font: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input {
+      height: 42px;
+      padding: 0 12px;
+    }
+
+    textarea {
+      min-height: 150px;
+      padding: 12px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 99, 255, 0.12);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    button {
+      min-height: 40px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 0 14px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.62;
+    }
+
+    .primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .primary:not(:disabled):hover {
+      background: var(--primary-hover);
+    }
+
+    .secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .secondary:not(:disabled):hover {
+      border-color: #aeb8c5;
+      background: #f9fafb;
+    }
+
+    .status {
+      min-height: 22px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .status.error {
+      color: var(--danger);
+    }
+
+    .status.success {
+      color: var(--success);
+    }
+
+    .output-panel {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .output-toolbar {
+      min-height: 56px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .output-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .output-meta {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    pre {
+      margin: 0;
+      min-height: 520px;
+      max-height: 72vh;
+      overflow: auto;
+      padding: 18px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      tab-size: 2;
+    }
+
+    @media (max-width: 860px) {
+      main {
+        width: min(100% - 24px, 720px);
+        margin: 20px auto;
+      }
+
+      .header {
+        display: grid;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .output-meta {
+        white-space: normal;
+      }
+
+      pre {
+        min-height: 360px;
+        max-height: 62vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="header" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">LINE Customer JSON Converter</h1>
+        <p class="subtitle" id="subtitle"></p>
+      </div>
+      <div class="lang-toggle" aria-label="Language">
+        <button class="lang-button" type="button" data-lang="zh-CN" aria-pressed="false">中文</button>
+        <button class="lang-button" type="button" data-lang="ja" aria-pressed="true">日本語</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <form class="panel form-panel" id="converter-form">
+        <div class="field">
+          <label for="token" id="token-label">Authorization Token</label>
+          <textarea id="token" autocomplete="off" spellcheck="false"></textarea>
+          <div class="hint" id="token-hint"></div>
+        </div>
+
+        <div class="field">
+          <label for="content-id" id="content-id-label">Content ID</label>
+          <input id="content-id" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+          <div class="hint" id="content-id-hint"></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="fetch-button" type="submit"></button>
+          <button class="secondary" id="copy-button" type="button" disabled></button>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+
+      <section class="panel output-panel" aria-labelledby="output-title">
+        <div class="output-toolbar">
+          <div>
+            <div class="output-title" id="output-title"></div>
+            <div class="output-meta" id="output-meta"></div>
+          </div>
+        </div>
+        <pre id="output" tabindex="0">{}</pre>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "https://broadcast-api.g123.jp/api/v1/auxin/broadcast/contents";
+    const I18N = {
+      "zh-CN": {
+        subtitle: "输入 Broadcast Content ID，拉取 `line_customer` 内容并转换为 LINE Push JSON。",
+        tokenPlaceholder: "粘贴 Bearer token，或只粘贴 token 本体",
+        tokenHint: "请求会自动补齐 `Bearer ` 前缀；token 只保存在当前页面内存中。",
+        contentIdPlaceholder: "例如：36",
+        contentIdHint: "必须是纯数字；接口返回 `type` 必须为 `line_customer`。",
+        fetchButton: "获取并转换",
+        copyButton: "复制 JSON",
+        idleStatus: "等待输入。",
+        outputTitle: "转换结果",
+        emptyOutputMeta: "尚未生成 JSON",
+        invalidResponse: "接口返回不是有效对象。",
+        wrongType: (type) => `返回 type 为 ${JSON.stringify(type)}，不是 line_customer。`,
+        missingContent: "接口返回缺少 content 对象。",
+        requestFailed: (status, text) => `接口请求失败：HTTP ${status}${text ? ` - ${text.slice(0, 200)}` : ""}`,
+        tokenRequired: "请先输入 authorization token。",
+        invalidContentId: "Content ID 必须是纯数字。",
+        loading: "正在请求接口并转换 JSON...",
+        done: "转换完成。",
+        failed: "转换失败。",
+        copied: "JSON 已复制到剪贴板。",
+        copyBlocked: "浏览器阻止了自动复制，请手动选中结果复制。"
+      },
+      ja: {
+        subtitle: "Broadcast Content ID を入力し、`line_customer` の内容を取得して LINE Push JSON に変換します。",
+        tokenPlaceholder: "Bearer token、または token 本体を貼り付けてください",
+        tokenHint: "`Bearer ` プレフィックスは自動で補完されます。token はこのページのメモリ内だけに保持されます。",
+        contentIdPlaceholder: "例：36",
+        contentIdHint: "数字のみ入力できます。API の戻り値 `type` は `line_customer` である必要があります。",
+        fetchButton: "取得して変換",
+        copyButton: "JSON をコピー",
+        idleStatus: "入力待ちです。",
+        outputTitle: "変換結果",
+        emptyOutputMeta: "JSON はまだ生成されていません",
+        invalidResponse: "API の戻り値が有効なオブジェクトではありません。",
+        wrongType: (type) => `戻り値の type は ${JSON.stringify(type)} です。line_customer ではありません。`,
+        missingContent: "API の戻り値に content オブジェクトがありません。",
+        requestFailed: (status, text) => `API リクエストに失敗しました：HTTP ${status}${text ? ` - ${text.slice(0, 200)}` : ""}`,
+        tokenRequired: "authorization token を入力してください。",
+        invalidContentId: "Content ID は数字のみで入力してください。",
+        loading: "API をリクエストし、JSON に変換しています...",
+        done: "変換が完了しました。",
+        failed: "変換に失敗しました。",
+        copied: "JSON をクリップボードにコピーしました。",
+        copyBlocked: "ブラウザにより自動コピーがブロックされました。結果を手動で選択してコピーしてください。"
+      }
+    };
+
+    const form = document.querySelector("#converter-form");
+    const subtitleEl = document.querySelector("#subtitle");
+    const tokenInput = document.querySelector("#token");
+    const tokenHintEl = document.querySelector("#token-hint");
+    const idInput = document.querySelector("#content-id");
+    const contentIdHintEl = document.querySelector("#content-id-hint");
+    const fetchButton = document.querySelector("#fetch-button");
+    const copyButton = document.querySelector("#copy-button");
+    const statusEl = document.querySelector("#status");
+    const outputEl = document.querySelector("#output");
+    const outputMetaEl = document.querySelector("#output-meta");
+    const outputTitleEl = document.querySelector("#output-title");
+    const langButtons = document.querySelectorAll(".lang-button");
+
+    let latestJSON = "";
+    let currentLang = "ja";
+    let currentStatusKey = "idleStatus";
+    let currentStatusType = "";
+    let currentOutputMeta = "emptyOutputMeta";
+
+    function t(key, ...args) {
+      const value = I18N[currentLang][key];
+      return typeof value === "function" ? value(...args) : value;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      subtitleEl.textContent = t("subtitle");
+      tokenInput.placeholder = t("tokenPlaceholder");
+      tokenHintEl.textContent = t("tokenHint");
+      idInput.placeholder = t("contentIdPlaceholder");
+      contentIdHintEl.textContent = t("contentIdHint");
+      fetchButton.textContent = t("fetchButton");
+      copyButton.textContent = t("copyButton");
+      outputTitleEl.textContent = t("outputTitle");
+      outputMetaEl.textContent = currentOutputMeta === "emptyOutputMeta" ? t("emptyOutputMeta") : currentOutputMeta;
+      statusEl.textContent = t(currentStatusKey);
+      statusEl.className = `status ${currentStatusType}`.trim();
+
+      langButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+      });
+    }
+
+    function setStatus(key, type = "") {
+      currentStatusKey = key;
+      currentStatusType = type;
+      statusEl.textContent = t(key);
+      statusEl.className = `status ${type}`.trim();
+    }
+
+    function setStatusText(message, type = "") {
+      currentStatusKey = "failed";
+      currentStatusType = type;
+      statusEl.textContent = message;
+      statusEl.className = `status ${type}`.trim();
+    }
+
+    function setOutput(payload, metaText) {
+      latestJSON = JSON.stringify(payload, null, 2);
+      outputEl.textContent = latestJSON;
+      currentOutputMeta = metaText;
+      outputMetaEl.textContent = metaText;
+      copyButton.disabled = false;
+    }
+
+    function snakeToCamel(input) {
+      return input.replace(/_([a-zA-Z0-9])/g, (_, char) => char.toUpperCase())
+        .replace(/^./, (char) => char.toLowerCase());
+    }
+
+    function convertKeysToCamelCase(value) {
+      if (Array.isArray(value)) {
+        return value.map(convertKeysToCamelCase);
+      }
+
+      if (value && typeof value === "object" && value.constructor === Object) {
+        return Object.fromEntries(
+          Object.entries(value).map(([key, item]) => [snakeToCamel(key), convertKeysToCamelCase(item)])
+        );
+      }
+
+      return value;
+    }
+
+    function eventCell(imgUrl, title, link, animated) {
+      const image = {
+        type: "image",
+        url: imgUrl,
+        size: "full",
+        aspectMode: "cover"
+      };
+
+      if (animated) {
+        image.align = "center";
+        image.gravity = "center";
+        image.animated = true;
+        image.aspectRatio = "1:1";
+      }
+
+      return {
+        type: "box",
+        layout: "vertical",
+        contents: [
+          image,
+          {
+            type: "box",
+            layout: "vertical",
+            contents: [
+              { type: "text", text: title, color: "#ffffff", size: "sm" }
+            ],
+            position: "absolute",
+            offsetBottom: "0px",
+            offsetStart: "0px",
+            paddingAll: "10px",
+            width: "100%",
+            background: {
+              type: "linearGradient",
+              angle: "0deg",
+              startColor: "#000000BF",
+              endColor: "#00000000"
+            }
+          }
+        ],
+        action: { type: "uri", label: "action", uri: link }
+      };
+    }
+
+    function titleCell(text, link) {
+      return {
+        type: "box",
+        layout: "vertical",
+        contents: [
+          { type: "text", text, color: "#000000", size: "sm" }
+        ],
+        paddingStart: "6px",
+        paddingEnd: "6px",
+        flex: 1,
+        justifyContent: "center",
+        action: { type: "uri", label: "action", uri: link }
+      };
+    }
+
+    function buildLinePushPayload(rawContent, language) {
+      const d = convertKeysToCamelCase(rawContent);
+      const custom = {
+        type: "bubble",
+        header: {
+          type: "box",
+          layout: "vertical",
+          contents: [
+            { type: "text", text: d.digest, flex: 1, align: "end", color: "#000000A6", size: "xs" },
+            {
+              type: "image",
+              url: "https://cdn-new.g123.jp/admin/2021/10/1635476153567.png",
+              position: "absolute",
+              offsetTop: "0px",
+              offsetStart: "12px",
+              size: "xxs",
+              gravity: "center",
+              offsetBottom: "0px",
+              animated: false,
+              aspectMode: "cover"
+            }
+          ],
+          paddingEnd: "10px",
+          paddingStart: "10px",
+          paddingTop: "14px",
+          paddingBottom: "14px",
+          justifyContent: "center"
+        },
+        hero: {
+          type: "box",
+          layout: "vertical",
+          contents: [
+            {
+              type: "image",
+              url: d.event1ImgUrl,
+              size: "full",
+              aspectRatio: "4:3",
+              margin: "0px",
+              align: "end",
+              gravity: "center",
+              aspectMode: "cover"
+            },
+            {
+              type: "box",
+              layout: "vertical",
+              contents: [
+                { type: "text", text: d.event1Title, color: "#ffffff", size: "xxl", weight: "bold" },
+                { type: "text", text: d.event1Description, color: "#ffffff", size: "md" }
+              ],
+              position: "absolute",
+              offsetBottom: "0px",
+              offsetStart: "0px",
+              paddingAll: "10px",
+              width: "100%",
+              paddingBottom: "14px",
+              spacing: "xs",
+              background: {
+                type: "linearGradient",
+                angle: "0deg",
+                startColor: "#000000BF",
+                endColor: "#00000000"
+              }
+            }
+          ],
+          action: { type: "uri", label: "hero", uri: d.event1Link }
+        },
+        body: {
+          type: "box",
+          layout: "horizontal",
+          contents: [
+            {
+              type: "box",
+              layout: "vertical",
+              flex: 1,
+              contents: [
+                eventCell(d.event2ImgUrl, d.event2Title, d.event2Link, false),
+                eventCell(d.event3ImgUrl, d.event3Title, d.event3Link, true)
+              ]
+            },
+            {
+              type: "box",
+              layout: "vertical",
+              flex: 2,
+              justifyContent: "space-evenly",
+              cornerRadius: "none",
+              contents: [
+                titleCell(d.title1Text, d.title1Link),
+                { type: "separator" },
+                titleCell(d.title2Text, d.title2Link),
+                { type: "separator" },
+                titleCell(d.title3Text, d.title3Link),
+                { type: "separator" },
+                titleCell(d.title4Text, d.title4Link),
+                { type: "separator" },
+                titleCell(d.title5Text, d.title5Link)
+              ]
+            }
+          ],
+          paddingAll: "0px"
+        },
+        size: "giga"
+      };
+
+      // 产品反馈：只保留 contents 的纯 JSON 内容，去掉 messages/to/type/altText 外层包装，
+      // 使用者无需再手动删除头尾包装。
+      return custom;
+    }
+
+    function validateResponse(data) {
+      if (!data || typeof data !== "object") {
+        throw new Error(t("invalidResponse"));
+      }
+
+      if (data.type !== "line_customer") {
+        throw new Error(t("wrongType", data.type));
+      }
+
+      if (!data.content || typeof data.content !== "object") {
+        throw new Error(t("missingContent"));
+      }
+    }
+
+    async function fetchContent(id, token) {
+      const authorization = token.startsWith("Bearer ") ? token : `Bearer ${token}`;
+      const response = await fetch(`${API_BASE}/${id}`, {
+        method: "GET",
+        headers: {
+          accept: "*/*",
+          authorization,
+          "content-type": "application/json"
+        }
+      });
+
+      if (!response.ok) {
+        const text = await response.text().catch(() => "");
+        throw new Error(t("requestFailed", response.status, text));
+      }
+
+      return response.json();
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const token = tokenInput.value.trim();
+      const id = idInput.value.trim();
+
+      if (!token) {
+        setStatus("tokenRequired", "error");
+        tokenInput.focus();
+        return;
+      }
+
+      if (!/^\d+$/.test(id)) {
+        setStatus("invalidContentId", "error");
+        idInput.focus();
+        return;
+      }
+
+      fetchButton.disabled = true;
+      copyButton.disabled = true;
+      setStatus("loading");
+
+      try {
+        const data = await fetchContent(id, token);
+        validateResponse(data);
+        const payload = buildLinePushPayload(data.content, data.lang);
+        setOutput(payload, `ID ${data.id} / lang ${data.lang || "-"} / type ${data.type}`);
+        setStatus("done", "success");
+      } catch (error) {
+        setStatusText(error.message || t("failed"), "error");
+        copyButton.disabled = !latestJSON;
+      } finally {
+        fetchButton.disabled = false;
+      }
+    });
+
+    copyButton.addEventListener("click", async () => {
+      if (!latestJSON) {
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(latestJSON);
+        setStatus("copied", "success");
+      } catch (error) {
+        setStatus("copyBlocked", "error");
+      }
+    });
+
+    langButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        setLanguage(button.dataset.lang);
+      });
+    });
+
+    setLanguage(currentLang);
+  </script>
+</body>
+</html>

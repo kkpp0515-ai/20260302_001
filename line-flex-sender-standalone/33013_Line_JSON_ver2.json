@@ -1,0 +1,312 @@
+{
+                "type": "bubble",
+                "header": {
+                    "type": "box",
+                    "layout": "vertical",
+                    "contents": [
+                        {
+                            "type": "text",
+                            "text": "G123からのお知らせ",
+                            "flex": 1,
+                            "align": "end",
+                            "color": "#000000A6",
+                            "size": "xs"
+                        },
+                        {
+                            "type": "image",
+                            "size": "xxs",
+                            "url": "https://cdn-new.g123.jp/admin/2021/10/1635476153567.png",
+                            "position": "absolute",
+                            "offsetTop": "0px",
+                            "offsetStart": "12px",
+                            "offsetBottom": "0px",
+                            "animated": false,
+                            "gravity": "center",
+                            "aspectMode": "cover"
+                        }
+                    ],
+                    "paddingEnd": "10px",
+                    "paddingStart": "10px",
+                    "paddingTop": "14px",
+                    "paddingBottom": "14px",
+                    "justifyContent": "center"
+                },
+                "hero": {
+                    "type": "box",
+                    "layout": "vertical",
+                    "contents": [
+                        {
+                            "type": "image",
+                            "url": "https://broadcast-static.g123.jp/static/1d0432a8-5210-45ed-bef6-c4657859da08-686f74645f6a615f72673133375f313230302d393030.jpg",
+                            "size": "full",
+                            "aspectRatio": "4:3",
+                            "margin": "0px",
+                            "align": "end",
+                            "gravity": "center",
+                            "aspectMode": "cover"
+                        },
+                        {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "4月28日、サービス開始",
+                                    "color": "#ffffff",
+                                    "size": "xxl",
+                                    "weight": "bold"
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "今始めると、約9万円分のゲームアイテム貰える！",
+                                    "color": "#ffffff",
+                                    "size": "md"
+                                }
+                            ],
+                            "position": "absolute",
+                            "offsetBottom": "0px",
+                            "offsetStart": "0px",
+                            "paddingAll": "10px",
+                            "spacing": "xs",
+                            "width": "100%",
+                            "paddingBottom": "14px",
+                            "background": {
+                                "type": "linearGradient",
+                                "angle": "0deg",
+                                "startColor": "#000000BF",
+                                "endColor": "#00000000"
+                            }
+                        }
+                    ],
+                    "action": {
+                        "type": "uri",
+                        "label": "hero",
+                        "uri": "https://h5.g123.jp/game/hotd?platform=auto\u0026utm_source=linepush\u0026utm_campaign=hotd_ja_notification_pr_all\u0026lang=ja\u0026utm_medium=im\u0026utm_adgroup=release\u0026openExternalBrowser=1"
+                    }
+                },
+                "body": {
+                    "type": "box",
+                    "layout": "horizontal",
+                    "contents": [
+                        {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "box",
+                                    "layout": "vertical",
+                                    "contents": [
+                                        {
+                                            "type": "image",
+                                            "size": "full",
+                                            "url": "https://broadcast-static.g123.jp/static/9ab3af49-fb22-4a51-8da6-ee14ad74be53-6b7573757269796132303235313232335f6a615f6d75315f313032342d31303234.png",
+                                            "aspectMode": "cover"
+                                        },
+                                        {
+                                            "type": "box",
+                                            "layout": "vertical",
+                                            "contents": [
+                                                {
+                                                    "type": "text",
+                                                    "text": "薬屋のひとりごと",
+                                                    "color": "#ffffff",
+                                                    "size": "sm"
+                                                }
+                                            ],
+                                            "position": "absolute",
+                                            "offsetBottom": "0px",
+                                            "offsetStart": "0px",
+                                            "paddingAll": "10px",
+                                            "width": "100%",
+                                            "background": {
+                                                "type": "linearGradient",
+                                                "angle": "0deg",
+                                                "startColor": "#000000BF",
+                                                "endColor": "#00000000"
+                                            }
+                                        }
+                                    ],
+                                    "action": {
+                                        "type": "uri",
+                                        "label": "action",
+                                        "uri": "https://lin.ee/YhTJiXC"
+                                    }
+                                },
+                                {
+                                    "type": "box",
+                                    "layout": "vertical",
+                                    "contents": [
+                                        {
+                                            "type": "image",
+                                            "align": "center",
+                                            "gravity": "center",
+                                            "aspectRatio": "1:1",
+                                            "size": "full",
+                                            "url": "https://broadcast-static.g123.jp/static/655001ab-a712-471e-986f-651607bb3038-766976696461726d79.jpg",
+                                            "aspectMode": "cover",
+                                            "animated": true
+                                        },
+                                        {
+                                            "type": "box",
+                                            "layout": "vertical",
+                                            "contents": [
+                                                {
+                                                    "type": "text",
+                                                    "text": "7周年ありがとう",
+                                                    "color": "#ffffff",
+                                                    "size": "sm"
+                                                }
+                                            ],
+                                            "position": "absolute",
+                                            "offsetBottom": "0px",
+                                            "offsetStart": "0px",
+                                            "paddingAll": "10px",
+                                            "width": "100%",
+                                            "background": {
+                                                "type": "linearGradient",
+                                                "angle": "0deg",
+                                                "startColor": "#000000BF",
+                                                "endColor": "#00000000"
+                                            }
+                                        }
+                                    ],
+                                    "action": {
+                                        "type": "uri",
+                                        "label": "action",
+                                        "uri": "https://h5.g123.jp/game/vividarmy?platform=auto\u0026utm_source=linepush\u0026utm_campaign=vividarmy_ja_notification_pr_all\u0026lang=ja\u0026utm_medium=im\u0026utm_adgroup=release\u0026openExternalBrowser=1"
+                                    }
+                                }
+                            ],
+                            "flex": 1
+                        },
+                        {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "box",
+                                    "layout": "vertical",
+                                    "contents": [
+                                        {
+                                            "type": "text",
+                                            "text": "新作パズルくるくるロープ",
+                                            "color": "#000000",
+                                            "size": "sm"
+                                        }
+                                    ],
+                                    "paddingStart": "6px",
+                                    "paddingEnd": "6px",
+                                    "flex": 1,
+                                    "justifyContent": "center",
+                                    "action": {
+                                        "type": "uri",
+                                        "label": "action",
+                                        "uri": "https://h5.g123.jp/game/rope?platform=auto\u0026utm_source=linepush\u0026utm_campaign=rope_ja_notification_pr_all\u0026lang=ja\u0026utm_medium=im\u0026utm_adgroup=release\u0026openExternalBrowser=1"
+                                    }
+                                },
+                                {
+                                    "type": "separator"
+                                },
+                                {
+                                    "type": "box",
+                                    "layout": "vertical",
+                                    "contents": [
+                                        {
+                                            "type": "text",
+                                            "text": "爆走！ゴーカートレース",
+                                            "color": "#000000",
+                                            "size": "sm"
+                                        }
+                                    ],
+                                    "paddingStart": "6px",
+                                    "paddingEnd": "6px",
+                                    "flex": 1,
+                                    "justifyContent": "center",
+                                    "action": {
+                                        "type": "uri",
+                                        "label": "action",
+                                        "uri": "https://h5.g123.jp/game/shinchan?platform=auto\u0026utm_source=linepush\u0026utm_campaign=shinchan_ja_notification_pr_all\u0026lang=ja\u0026utm_medium=im\u0026utm_adgroup=release\u0026openExternalBrowser=1"
+                                    }
+                                },
+                                {
+                                    "type": "separator"
+                                },
+                                {
+                                    "type": "box",
+                                    "layout": "vertical",
+                                    "contents": [
+                                        {
+                                            "type": "text",
+                                            "text": "GWイベント開催中！",
+                                            "color": "#000000",
+                                            "size": "sm"
+                                        }
+                                    ],
+                                    "paddingStart": "6px",
+                                    "paddingEnd": "6px",
+                                    "flex": 1,
+                                    "justifyContent": "center",
+                                    "action": {
+                                        "type": "uri",
+                                        "label": "action",
+                                        "uri": "https://h5.g123.jp/game/arifure?platform=auto\u0026utm_source=linepush\u0026utm_campaign=arifure_ja_notification_pr_all\u0026lang=ja\u0026utm_medium=im\u0026utm_adgroup=release\u0026openExternalBrowser=1"
+                                    }
+                                },
+                                {
+                                    "type": "separator"
+                                },
+                                {
+                                    "type": "box",
+                                    "layout": "vertical",
+                                    "contents": [
+                                        {
+                                            "type": "text",
+                                            "text": "無垢なる守護者『小猫』実装",
+                                            "color": "#000000",
+                                            "size": "sm"
+                                        }
+                                    ],
+                                    "paddingStart": "6px",
+                                    "paddingEnd": "6px",
+                                    "flex": 1,
+                                    "justifyContent": "center",
+                                    "action": {
+                                        "type": "uri",
+                                        "label": "action",
+                                        "uri": "https://h5.g123.jp/game/highschool?platform=auto\u0026utm_source=linepush\u0026utm_campaign=highschool_ja_notification_pr_all\u0026lang=ja\u0026utm_medium=im\u0026utm_adgroup=release\u0026openExternalBrowser=1"
+                                    }
+                                },
+                                {
+                                    "type": "separator"
+                                },
+                                {
+                                    "type": "box",
+                                    "layout": "vertical",
+                                    "contents": [
+                                        {
+                                            "type": "text",
+                                            "text": "リィンカーネーションの花弁",
+                                            "color": "#000000",
+                                            "size": "sm"
+                                        }
+                                    ],
+                                    "paddingStart": "6px",
+                                    "paddingEnd": "6px",
+                                    "flex": 1,
+                                    "justifyContent": "center",
+                                    "action": {
+                                        "type": "uri",
+                                        "label": "action",
+                                        "uri": "https://lin.ee/qqkFCEp"
+                                    }
+                                }
+                            ],
+                            "flex": 2,
+                            "justifyContent": "space-evenly",
+                            "cornerRadius": "none"
+                        }
+                    ],
+                    "paddingAll": "0px"
+                },
+                "size": "giga"
+            }
