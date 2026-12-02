@@ -33,7 +33,7 @@
                 </select></div>
             <div class="vm-control"><label>媒体</label>
                 <select id="vmMedia" class="neo-input">
-                    <option value="">すべて</option>
+                    <option value="all">合算（Meta+Google）</option>
                     <option value="Meta">Meta</option>
                     <option value="Google">Google</option>
                 </select></div>
@@ -49,7 +49,7 @@
         <div class="vm-tablewrap neo-box-inset">
             <table id="vmTable"><thead></thead><tbody></tbody></table>
         </div>
-        <p class="vm-note">※ Metaの「3秒視聴率」は3秒再生数÷インプレッション。Googleには同等の指標がないため「視聴率」と再生率（25〜100%）で比較してください。媒体間で定義が違う点にご注意ください。</p>
+        <p class="vm-note">※ 3秒視聴率はMetaのみ（3秒再生数÷インプレッション）。Googleは「視聴率」と再生率（25〜100%）で見てください。合算表示では、3秒視聴率はMeta分のみ、再生率は媒体で定義が違うため表示しません。CV（キャラ作成・初回課金）は自社計測（GA4）の値で、広告媒体の管理画面の数値とは一致しない場合があります。</p>
     </main>
 
     <script src="../sidebar.js"></script>
