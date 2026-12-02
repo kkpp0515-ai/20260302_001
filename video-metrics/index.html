@@ -25,6 +25,18 @@
             <p id="vmMeta" class="vm-meta"></p>
         </header>
 
+        <div class="vm-tabbar" role="tablist" aria-label="表示の切り替え">
+            <div class="vm-tabs" data-target="vmMedia">
+                <button class="vm-tab active" data-value="all" role="tab">合算（Meta+Google）</button>
+                <button class="vm-tab" data-value="Meta" role="tab">Meta</button>
+                <button class="vm-tab" data-value="Google" role="tab">Google</button>
+            </div>
+            <div class="vm-tabs" data-target="vmPeriod">
+                <button class="vm-tab active" data-value="7d" role="tab">直近7日</button>
+                <button class="vm-tab" data-value="yesterday" role="tab">前日</button>
+            </div>
+        </div>
+
         <section class="vm-controls neo-box">
             <div class="vm-control"><label>期間</label>
                 <select id="vmPeriod" class="neo-input">

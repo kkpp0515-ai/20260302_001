@@ -160,6 +160,14 @@
       return;
     }
     populateTitles();
+    document.querySelectorAll('.vm-tabs').forEach((bar) => {
+      bar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.vm-tab'); if (!btn) return;
+        bar.querySelectorAll('.vm-tab').forEach((t) => t.classList.toggle('active', t === btn));
+        $(bar.dataset.target).value = btn.dataset.value;
+        render();
+      });
+    });
     ['vmPeriod', 'vmMedia', 'vmTitle', 'vmSearch', 'vmMinImp'].forEach((id) => {
       $(id).addEventListener('input', render);
     });
