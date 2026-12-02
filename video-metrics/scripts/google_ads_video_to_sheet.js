@@ -23,7 +23,7 @@ function writeSheet(ss, name, range) {
   var sheet = ss.getSheetByName(name) || ss.insertSheet(name);
   var query =
     'SELECT ad_group_ad.ad.name, metrics.impressions, metrics.clicks, metrics.cost_micros, ' +
-    'metrics.video_views, metrics.video_quartile_p25_rate, metrics.video_quartile_p50_rate, ' +
+    'metrics.video_view_rate, metrics.video_quartile_p25_rate, metrics.video_quartile_p50_rate, ' +
     'metrics.video_quartile_p75_rate, metrics.video_quartile_p100_rate ' +
     'FROM ad_group_ad WHERE segments.date DURING ' + range + ' AND metrics.impressions > 0';
 
@@ -41,7 +41,7 @@ function writeSheet(ss, name, range) {
     o.imp += imp;
     o.clicks += Number(m.clicks);
     o.cost += Number(m.costMicros) / 1000000;
-    o.views += Number(m.videoViews);
+    o.views += Number(m.videoViewRate) * imp; // 視聴数 = 視聴率×インプレッション
     o.p25 += Number(m.videoQuartileP25Rate) * imp;
     o.p50 += Number(m.videoQuartileP50Rate) * imp;
     o.p75 += Number(m.videoQuartileP75Rate) * imp;
@@ -53,7 +53,7 @@ function writeSheet(ss, name, range) {
     var o = map[key];
     var isVideo = o.views > 0 || o.p25 > 0;
     out.push([key, o.imp, o.clicks, o.cost,
-      isVideo ? o.views : '', isVideo ? o.views / o.imp : '',
+      isVideo ? Math.round(o.views) : '', isVideo ? o.views / o.imp : '',
       isVideo ? o.p25 / o.imp : '', isVideo ? o.p50 / o.imp : '',
       isVideo ? o.p75 / o.imp : '', isVideo ? o.p100 / o.imp : '']);
   });
