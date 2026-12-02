@@ -31,22 +31,57 @@
     { k: 'video', label: '動画名', type: 'text' },
     { k: 'media', label: '媒体', type: 'text' },
     { k: 'impressions', label: 'インプレッション', type: 'int' },
+    { k: 'clicks', label: 'クリック', type: 'int' },
+    { k: 'ctr', label: 'CTR', type: 'pct2' },
+    { k: 'cost', label: 'コスト', type: 'money0', money: true },
+    { k: 'cpc', label: 'CPC', type: 'money2', money: true },
     { k: 'hook3s', label: '3秒視聴率', type: 'pct', bar: true },
     { k: 'viewRate', label: '視聴率', type: 'pct', bar: true },
     { k: 'p25', label: '25%再生', type: 'pct', bar: true },
     { k: 'p50', label: '50%再生', type: 'pct', bar: true },
     { k: 'p75', label: '75%再生', type: 'pct', bar: true },
     { k: 'p100', label: '100%再生', type: 'pct', bar: true },
-    { k: 'cv', label: 'CV', type: 'int' },
-    { k: 'cpa', label: 'CPA', type: 'money' },
+    { k: 'createRole', label: 'キャラ作成', type: 'int' },
+    { k: 'cpaRole', label: 'キャラ作成CPA', type: 'money2', money: true },
+    { k: 'firstpay', label: '初回課金', type: 'int' },
+    { k: 'cpaFirstpay', label: '初回課金CPA', type: 'money0', money: true },
   ];
 
   const fmt = {
     int: (v) => (v == null ? '-' : Math.round(v).toLocaleString()),
     pct: (v) => (v == null ? '-' : (v * 100).toFixed(1) + '%'),
-    money: (v) => (v == null ? '-' : '$' + v.toFixed(1)),
+    pct2: (v) => (v == null ? '-' : (v * 100).toFixed(2) + '%'),
+    money0: (v) => (v == null ? '-' : '$' + Math.round(v).toLocaleString()),
+    money2: (v) => (v == null ? '-' : '$' + v.toFixed(2)),
     text: (v) => v ?? '',
   };
+
+  const div = (a, b) => (a != null && b ? a / b : null);
+  function derive(r) {
+    r.ctr = div(r.clicks, r.impressions);
+    r.cpc = div(r.cost, r.clicks);
+    r.cpaRole = div(r.cost, r.createRole);
+    r.cpaFirstpay = div(r.cost, r.firstpay);
+    return r;
+  }
+  const sum = (a, b) => (a == null && b == null ? null : (a || 0) + (b || 0));
+
+  // Meta+Google を動画名ごとに合算（再生率は媒体で定義が違うので出さない。3秒視聴率はMeta分のみ）
+  function mergeMedia(list) {
+    const map = new Map();
+    list.forEach((r) => {
+      const key = r.period + '\u001f' + r.video;
+      let m = map.get(key);
+      if (!m) { m = { period: r.period, media: '合算', video: r.video, _hookNum: 0, _hookDen: 0 }; map.set(key, m); }
+      ['impressions', 'clicks', 'cost', 'createRole', 'firstpay'].forEach((f) => { m[f] = sum(m[f], r[f]); });
+      if (r.hook3s != null && r.impressions) { m._hookNum += r.hook3s * r.impressions; m._hookDen += r.impressions; }
+    });
+    return Array.from(map.values()).map((m) => {
+      m.hook3s = m._hookDen ? m._hookNum / m._hookDen : null;
+      delete m._hookNum; delete m._hookDen;
+      return derive(m);
+    });
+  }
 
   function titleOf(video) { return String(video).split('_')[0]; }
 
@@ -61,10 +96,12 @@
   function render() {
     const period = $('vmPeriod').value, media = $('vmMedia').value, title = $('vmTitle').value;
     const q = $('vmSearch').value.trim().toLowerCase(), minImp = Number($('vmMinImp').value) || 0;
-    const cols = COLS.filter((c) => c.k !== 'cpa' || CFG.SHOW_COST);
+    const cols = COLS.filter((c) => !c.money || CFG.SHOW_COST);
 
-    let list = rows.filter((r) =>
-      r.period === period && (!media || r.media === media) &&
+    let base = rows.filter((r) => r.period === period);
+    base = media === 'all' ? mergeMedia(base) : base.filter((r) => r.media === media);
+    const mergedView = media === 'all';
+    const list = base.filter((r) =>
       (!title || titleOf(r.video) === title) &&
       (!q || String(r.video).toLowerCase().includes(q)) &&
       (r.impressions || 0) >= minImp);
@@ -83,8 +120,12 @@
       best[c.k] = Math.max(...list.map((r) => r[c.k] ?? -1));
     });
 
+    // 合算表示では再生率（定義が媒体で違う）を出さない
+    const hideInMerged = new Set(['viewRate', 'p25', 'p50', 'p75', 'p100']);
+    const shown = cols.filter((c) => !(mergedView && hideInMerged.has(c.k)));
+
     const thead = $('vmTable').tHead;
-    thead.innerHTML = '<tr>' + cols.map((c) =>
+    thead.innerHTML = '<tr>' + shown.map((c) =>
       `<th data-k="${c.k}" class="${c.k === sortKey ? 'sorted' + (sortAsc ? ' asc' : '') : ''}">${c.label}</th>`).join('') + '</tr>';
     thead.querySelectorAll('th').forEach((th) => th.onclick = () => {
       const k = th.dataset.k;
@@ -92,14 +133,14 @@
       render();
     });
 
-    $('vmTable').tBodies[0].innerHTML = list.map((r) => '<tr>' + cols.map((c) => {
+    $('vmTable').tBodies[0].innerHTML = list.map((r) => '<tr>' + shown.map((c) => {
       const v = r[c.k];
       if (c.bar && v != null) {
         const w = Math.min(100, (v / max[c.k]) * 100);
         return `<td class="${v === best[c.k] ? 'vm-best' : ''}"><span class="vm-bar"><i style="width:${w}%"></i><span>${fmt.pct(v)}</span></span></td>`;
       }
       return `<td>${fmt[c.type](v)}</td>`;
-    }).join('') + '</tr>').join('') || `<tr><td colspan="${cols.length}" style="text-align:center;color:var(--muted)">該当するデータがありません</td></tr>`;
+    }).join('') + '</tr>').join('') || `<tr><td colspan="${shown.length}" style="text-align:center;color:var(--muted)">該当するデータがありません</td></tr>`;
   }
 
   async function start() {
@@ -109,7 +150,7 @@
       const res = await fetch(url, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      rows = (data.rows || []).map((r) => ({ ...r, cpa: r.cost != null && r.cv ? r.cost / r.cv : null }));
+      rows = (data.rows || []).map(derive);
       $('vmMeta').textContent = CFG.DATA_URL
         ? '最終更新: ' + (data.updated || '不明')
         : '※ サンプルデータを表示中（config.js の DATA_URL を設定すると実データになります）';
