@@ -26,6 +26,9 @@ var COLMAP = {
   '75%再生率': 'p75', '100%再生率': 'p100'
 };
 
+// 動画名の揺れをならす（拡張子と前後の空白を除く）。広告側とGA4(utm_content)の名前を一致させるため
+function normName_(v) { return String(v).trim().replace(/\.(mp4|mov|jpg|jpeg|png|gif)$/i, ''); }
+
 function readSheet_(ss, name) {
   var sh = ss.getSheetByName(name);
   if (!sh || sh.getLastRow() < 2) return null;
@@ -45,7 +48,7 @@ function doGet() {
       keys.forEach(function (k, j) {
         if (!k) return;
         var v = values[i][j];
-        o[k] = (k === 'video') ? String(v) : (v === '' ? null : Number(v));
+        o[k] = (k === 'video') ? normName_(v) : (v === '' ? null : Number(v));
       });
       if (!o.video) continue;
       rows.push(o);
@@ -57,7 +60,7 @@ function doGet() {
     var values = readSheet_(ss, s.name);
     if (!values) return;
     for (var i = 1; i < values.length; i++) {
-      var video = String(values[i][0]), media = String(values[i][1]);
+      var video = normName_(values[i][0]), media = String(values[i][1]);
       var o = index[s.period + '\u001f' + media + '\u001f' + video];
       if (!o) { o = { period: s.period, media: media, video: video }; rows.push(o); index[s.period + '\u001f' + media + '\u001f' + video] = o; }
       o.createRole = Number(values[i][2]) || 0;

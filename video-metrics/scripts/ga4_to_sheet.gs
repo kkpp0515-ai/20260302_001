@@ -5,14 +5,20 @@
  *  2. 左の「サービス」(+)から「Google Analytics Data API」(AnalyticsData) を追加
  *  3. 下の CONFIG を自分の環境に合わせて書き換え、main を1回実行して承認
  *  4. トリガー（時計アイコン）で main を「毎日」に設定
+ * イベント名の規則: createrole_{媒体}_{タイトル}_{言語} / firstpayment_{媒体}_{タイトル}_{言語}（媒体=allが全媒体合計）
  * 出力シート: 「GA_直近7日」「GA_前日」（列: 動画名 / 媒体 / キャラ作成 / 初回課金）
  */
 var CONFIG = {
-  PROPERTY_ID: '000000000',            // GA4のプロパティID（数字）
-  VIDEO_DIMENSION: 'sessionManualAdContent', // 動画名が入っているディメンション（utm_content なら既定のまま）
-  SOURCE_DIMENSION: 'sessionSource',   // 媒体の判定に使う（utm_source）
-  EVENT_ROLE: 'create_role',           // キャラ作成のイベント名
-  EVENT_FIRSTPAY: 'first_pay',         // 初回課金のイベント名
+  PROPERTY_ID: '225112672',            // GA4のプロパティID（pro-h5-g123-jp）
+  // 動画名(utm_content)と媒体(utm_source)。新規ユーザーの流入元で見るため firstUser 系を使う。
+  // セッション単位で見たい場合は 'sessionManualAdContent' / 'sessionSource' に変更
+  VIDEO_DIMENSION: 'firstUserManualAdContent',
+  SOURCE_DIMENSION: 'firstUserSource',
+  // イベント名は createrole_{媒体}_{タイトル}_{言語} の形式。媒体が "all" のものが全媒体合計なので、
+  // これだけを前方一致で集計（媒体別イベントも足すと二重計上になる）
+  PREFIX_ROLE: 'createrole_all_',      // キャラ作成
+  PREFIX_FIRSTPAY: 'firstpayment_all_', // 初回課金
+  TITLE: 'hotd',                       // 対象タイトル（空なら全タイトル）
   // utm_source の値 → 媒体名
   SOURCE_MAP: { google: 'Google', youtube: 'Google', facebook: 'Meta', fb: 'Meta', meta: 'Meta', instagram: 'Meta' }
 };
@@ -22,26 +28,29 @@ function main() {
   writeGa_('GA_前日', 'yesterday', 'yesterday');
 }
 
-function writeGa_(sheetName, start, end) {
+function fetchCount_(prefix, start, end) {
   var request = {
     dateRanges: [{ startDate: start, endDate: end }],
-    dimensions: [{ name: CONFIG.VIDEO_DIMENSION }, { name: CONFIG.SOURCE_DIMENSION }, { name: 'eventName' }],
+    dimensions: [{ name: CONFIG.VIDEO_DIMENSION }, { name: CONFIG.SOURCE_DIMENSION }],
     metrics: [{ name: 'eventCount' }],
     dimensionFilter: { filter: { fieldName: 'eventName',
-      inListFilter: { values: [CONFIG.EVENT_ROLE, CONFIG.EVENT_FIRSTPAY] } } },
+      stringFilter: { matchType: 'BEGINS_WITH', value: prefix + (CONFIG.TITLE ? CONFIG.TITLE + '_' : '') } } },
     limit: 100000
   };
-  var res = AnalyticsData.Properties.runReport(request, 'properties/' + CONFIG.PROPERTY_ID);
+  return AnalyticsData.Properties.runReport(request, 'properties/' + CONFIG.PROPERTY_ID).rows || [];
+}
+
+function writeGa_(sheetName, start, end) {
   var map = {};
-  (res.rows || []).forEach(function (r) {
-    var video = r.dimensionValues[0].value;
-    var media = CONFIG.SOURCE_MAP[String(r.dimensionValues[1].value).toLowerCase()];
-    var ev = r.dimensionValues[2].value;
-    if (!media || !video || video === '(not set)') return;
-    var key = video + '\u001f' + media;
-    if (!map[key]) map[key] = { video: video, media: media, role: 0, pay: 0 };
-    var n = Number(r.metricValues[0].value);
-    if (ev === CONFIG.EVENT_ROLE) map[key].role += n; else map[key].pay += n;
+  [['role', CONFIG.PREFIX_ROLE], ['pay', CONFIG.PREFIX_FIRSTPAY]].forEach(function (t) {
+    fetchCount_(t[1], start, end).forEach(function (r) {
+      var video = r.dimensionValues[0].value;
+      var media = CONFIG.SOURCE_MAP[String(r.dimensionValues[1].value).toLowerCase()];
+      if (!media || !video || video === '(not set)') return;
+      var key = video + '\u001f' + media;
+      if (!map[key]) map[key] = { video: video, media: media, role: 0, pay: 0 };
+      map[key][t[0]] += Number(r.metricValues[0].value);
+    });
   });
   var out = [['動画名', '媒体', 'キャラ作成', '初回課金']];
   Object.keys(map).forEach(function (k) { var o = map[k]; out.push([o.video, o.media, o.role, o.pay]); });
