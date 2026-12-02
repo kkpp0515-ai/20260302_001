@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Metrics</title>
+    <link rel="stylesheet" href="../theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="vmGate" class="vm-gate" hidden>
+        <div class="vm-gate-box neo-box-inset">
+            <h2>Video Metrics</h2>
+            <p>社内共有の合言葉を入力してください</p>
+            <input id="vmPass" type="password" class="neo-input" autocomplete="off">
+            <button id="vmPassBtn" class="neo-btn primary">開く</button>
+            <p id="vmPassErr" class="vm-err" hidden>合言葉が違います</p>
+        </div>
+    </div>
+
+    <main id="vmMain" class="vm-shell" hidden>
+        <header class="vm-header">
+            <h1>🎞️ Video Metrics</h1>
+            <p class="vm-tagline">動画クリエイティブ別の数値。タイトル行をクリックすると並べ替えできます。</p>
+            <p id="vmMeta" class="vm-meta"></p>
+        </header>
+
+        <section class="vm-controls neo-box">
+            <div class="vm-control"><label>期間</label>
+                <select id="vmPeriod" class="neo-input">
+                    <option value="7d">直近7日</option>
+                    <option value="yesterday">前日</option>
+                </select></div>
+            <div class="vm-control"><label>媒体</label>
+                <select id="vmMedia" class="neo-input">
+                    <option value="">すべて</option>
+                    <option value="Meta">Meta</option>
+                    <option value="Google">Google</option>
+                </select></div>
+            <div class="vm-control"><label>タイトル（ファイル名の頭文字）</label>
+                <select id="vmTitle" class="neo-input"><option value="">すべて</option></select></div>
+            <div class="vm-control"><label>動画名で検索</label>
+                <input id="vmSearch" class="neo-input" placeholder="例: hook01"></div>
+            <div class="vm-control"><label>最低インプレッション</label>
+                <input id="vmMinImp" class="neo-input" type="number" value="1000" min="0"></div>
+        </section>
+
+        <p id="vmError" class="vm-err" hidden></p>
+        <div class="vm-tablewrap neo-box-inset">
+            <table id="vmTable"><thead></thead><tbody></tbody></table>
+        </div>
+        <p class="vm-note">※ Metaの「3秒視聴率」は3秒再生数÷インプレッション。Googleには同等の指標がないため「視聴率」と再生率（25〜100%）で比較してください。媒体間で定義が違う点にご注意ください。</p>
+    </main>
+
+    <script src="../sidebar.js"></script>
+    <script src="../theme-toggle.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
