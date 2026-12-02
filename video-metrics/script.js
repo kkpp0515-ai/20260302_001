@@ -143,17 +143,94 @@
     }).join('') + '</tr>').join('') || `<tr><td colspan="${shown.length}" style="text-align:center;color:var(--muted)">該当するデータがありません</td></tr>`;
   }
 
+  // ---- スプレッドシート（ウェブ公開CSV）読み込み ----
+  const COLMAP = { '動画名': 'video', '動画タイトル': 'video', 'インプレッション': 'impressions', 'クリック': 'clicks',
+    '消化額': 'cost', '3秒視聴率': 'hook3s', '視聴率': 'viewRate', '25%再生率': 'p25', '50%再生率': 'p50',
+    '75%再生率': 'p75', '100%再生率': 'p100' };
+  const GA_SOURCE = { google: 'Google', youtube: 'Google', facebook: 'Meta', fb: 'Meta', meta: 'Meta', instagram: 'Meta' };
+  const normName = (v) => String(v).trim().replace(/\.(mp4|mov|jpg|jpeg|png|gif)$/i, '');
+
+  function parseCsv(text) {
+    const out = []; let row = [], cur = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\n') { row.push(cur); out.push(row); row = []; cur = ''; }
+      else if (ch !== '\r') cur += ch;
+    }
+    if (cur !== '' || row.length) { row.push(cur); out.push(row); }
+    return out;
+  }
+  const num = (v) => { if (v == null || v === '') return null; const t = String(v).trim(); const n = parseFloat(t.replace(/[,%]/g, '')); return isNaN(n) ? null : (t.endsWith('%') ? n / 100 : n); };
+  async function fetchSheet(gid) {
+    const res = await fetch(`${CFG.PUB_BASE}?gid=${gid}&single=true&output=csv`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('シート読み込み失敗 HTTP ' + res.status);
+    return parseCsv(await res.text());
+  }
+  async function loadFromPublishedSheets() {
+    const rowsOut = [], index = {};
+    const [main, ga] = await Promise.all([
+      Promise.all((CFG.SHEETS || []).map((s) => fetchSheet(s.gid))),
+      Promise.all((CFG.GA_SHEETS || []).map((s) => fetchSheet(s.gid))),
+    ]);
+    (CFG.SHEETS || []).forEach((s, si) => {
+      const v = main[si]; if (v.length < 2) return;
+      const keys = v[0].map((h) => COLMAP[String(h).trim()] || null);
+      for (let i = 1; i < v.length; i++) {
+        const o = { period: s.period, media: s.media };
+        keys.forEach((k, j) => { if (!k) return; o[k] = k === 'video' ? normName(v[i][j] || '') : num(v[i][j]); });
+        if (!o.video) continue;
+        rowsOut.push(o); index[`${o.period}|${o.media}|${o.video}`] = o;
+      }
+    });
+    (CFG.GA_SHEETS || []).forEach((s, si) => {
+      const v = ga[si]; const acc = {};
+      // 先頭の見出し行（eventName, firstUserManualAdContent, ...）より後ろだけを集計
+      const start = v.findIndex((r) => r[0] === 'eventName') + 1;
+      if (start <= 0) return;
+      for (let i = start; i < v.length; i++) {
+        const [ev, content, src, cnt] = v[i];
+        const media = GA_SOURCE[String(src || '').toLowerCase()];
+        const video = normName(content || '');
+        if (!media || !video || video === '(not set)') continue;
+        const k = media + '|' + video;
+        const a = acc[k] || (acc[k] = { media, video, role: 0, pay: 0 });
+        if (String(ev).startsWith('createrole_')) a.role += Number(cnt) || 0;
+        else if (String(ev).startsWith('firstpayment_')) a.pay += Number(cnt) || 0;
+      }
+      Object.values(acc).forEach((g) => {
+        const key = `${s.period}|${g.media}|${g.video}`;
+        let o = index[key];
+        if (!o) { o = { period: s.period, media: g.media, video: g.video }; rowsOut.push(o); index[key] = o; }
+        o.createRole = g.role; o.firstpay = g.pay;
+      });
+    });
+    const d = new Date(); const pad = (n) => String(n).padStart(2, '0');
+    return { updated: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`, rows: rowsOut };
+  }
+
   async function start() {
     $('vmMain').hidden = false;
-    const url = CFG.DATA_URL || 'sample-data.json';
     try {
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
+      let data;
+      if (CFG.DATA_URL) {
+        const res = await fetch(CFG.DATA_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        data = await res.json();
+        $('vmMeta').textContent = '最終更新: ' + (data.updated || '不明');
+      } else if (CFG.PUB_BASE) {
+        data = await loadFromPublishedSheets();
+        $('vmMeta').textContent = '最終更新: ' + data.updated + '（スプレッドシートの内容を表示中）';
+      } else {
+        const res = await fetch('sample-data.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        data = await res.json();
+        $('vmMeta').textContent = '※ サンプルデータを表示中（config.js を設定すると実データになります）';
+      }
       rows = (data.rows || []).map(derive);
-      $('vmMeta').textContent = CFG.DATA_URL
-        ? '最終更新: ' + (data.updated || '不明')
-        : '※ サンプルデータを表示中（config.js の DATA_URL を設定すると実データになります）';
     } catch (e) {
       $('vmError').hidden = false;
       $('vmError').textContent = 'データを読み込めませんでした: ' + e.message;
