@@ -7,7 +7,7 @@
  * 読み込むシート:
  *   Google広告 : 「直近7日」「前日」       （広告スクリプトが書き出す）
  *   Meta       : 「Meta_直近7日」「Meta_前日」
- *   GA4(自社CV): 「GA_直近7日」「GA_前日」   （ga4_to_sheet.gs が書き出す。動画名×媒体でCVを結合）
+ *   GA4(自社CV): 「GA7d」「GA1d」   （公式アドオンのレポート結果。動画名×媒体でCVを結合）
  * 列は1行目の見出しで判定する。
  */
 var SHEETS = [
@@ -16,10 +16,13 @@ var SHEETS = [
   { name: 'Meta_直近7日',  media: 'Meta',   period: '7d' },
   { name: 'Meta_前日',     media: 'Meta',   period: 'yesterday' }
 ];
+// GA4（公式アドオン GA4 Reports Builder が書き出す）。行: eventName / 動画名(utm_content) / 流入元(utm_source) / eventCount
 var GA_SHEETS = [
-  { name: 'GA_直近7日', period: '7d' },
-  { name: 'GA_前日',    period: 'yesterday' }
+  { name: 'GA7d', period: '7d' },
+  { name: 'GA1d', period: 'yesterday' }
 ];
+var GA_START_ROW = 16;
+var GA_SOURCE_MAP = { google: 'Google', youtube: 'Google', facebook: 'Meta', fb: 'Meta', meta: 'Meta', instagram: 'Meta' };
 var COLMAP = {
   '動画名': 'video', '動画タイトル': 'video', 'インプレッション': 'impressions', 'クリック': 'clicks',
   '消化額': 'cost', '3秒視聴率': 'hook3s', '視聴率': 'viewRate', '25%再生率': 'p25', '50%再生率': 'p50',
@@ -55,17 +58,29 @@ function doGet() {
       index[o.period + '\u001f' + o.media + '\u001f' + o.video] = o;
     }
   });
-  // GA4の自社CVを、期間×媒体×動画名で結合
+  // GA4の自社CVを、期間×媒体×動画名で結合（言語違いのイベントは合算）
   GA_SHEETS.forEach(function (s) {
-    var values = readSheet_(ss, s.name);
-    if (!values) return;
-    for (var i = 1; i < values.length; i++) {
-      var video = normName_(values[i][0]), media = String(values[i][1]);
-      var o = index[s.period + '\u001f' + media + '\u001f' + video];
-      if (!o) { o = { period: s.period, media: media, video: video }; rows.push(o); index[s.period + '\u001f' + media + '\u001f' + video] = o; }
-      o.createRole = Number(values[i][2]) || 0;
-      o.firstpay = Number(values[i][3]) || 0;
-    }
+    var sh = ss.getSheetByName(s.name);
+    if (!sh || sh.getLastRow() < GA_START_ROW) return;
+    var values = sh.getRange(GA_START_ROW, 1, sh.getLastRow() - GA_START_ROW + 1, 4).getValues();
+    var acc = {};
+    values.forEach(function (r) {
+      var ev = String(r[0]), video = normName_(r[1]);
+      var media = GA_SOURCE_MAP[String(r[2]).toLowerCase()];
+      if (!media || !video || video === '(not set)') return;
+      var k = media + '\u001f' + video;
+      if (!acc[k]) acc[k] = { media: media, video: video, role: 0, pay: 0 };
+      if (ev.indexOf('createrole_') === 0) acc[k].role += Number(r[3]) || 0;
+      else if (ev.indexOf('firstpayment_') === 0) acc[k].pay += Number(r[3]) || 0;
+    });
+    Object.keys(acc).forEach(function (k) {
+      var g = acc[k];
+      var key = s.period + '\u001f' + g.media + '\u001f' + g.video;
+      var o = index[key];
+      if (!o) { o = { period: s.period, media: g.media, video: g.video }; rows.push(o); index[key] = o; }
+      o.createRole = g.role;
+      o.firstpay = g.pay;
+    });
   });
   var out = { updated: Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm'), rows: rows };
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
